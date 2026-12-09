@@ -17,11 +17,11 @@ const defaultMasterData = {
   announcements: [
     {
       id: "ann-0",
-      title: "📚 Nouveaux Cours & Fiche Stratégique de Révision pour les Examens S1",
-      date: "2026-11-22",
-      badge: "Examens & Cours",
+      title: "📚 Bibliothèque Complète S1 Mise à Jour (09/12/2026) — +35 Documents Classés !",
+      date: "2026-12-09",
+      badge: "Bibliothèque Complète",
       badgeColor: "emerald",
-      content: "Les supports officiels de Sciences 1 (Pr. El Alaoui), Littérature d'enfance (Pr. Bouazza), Python (Pr. Benmoussa) et le Descriptif PInEP sont classés et téléchargeables dans 'Cours & TD'. Consultez le Guide de Préparation d'Examen dans le dossier docs/."
+      content: "Tous les cours, fiches de révision, corrigés et livres de référence (Sciences 1, Psychologie de l'Enfant — Papalia 356p & Pr. Salah, Développement Cognitif — 73 slides Pr. Bourray, Littérature d'Enfance, Anglais & Corrigés, Python 100p + Corrigé TD2, et Calendrier 2026-2027) sont organisés et téléchargeables dans 'Cours & TD'."
     },
     {
       id: "ann-1",
@@ -166,19 +166,43 @@ const defaultMasterData = {
       resources: [
         {
           id: "res-1-1",
-          title: "Cours 1 : Les approches communicatives et actionnelles dans l'apprentissage des langues",
+          title: "Module Anglais (S1) : The Impact of Early Reading Habits & Past Simple (Cours + Exercices)",
           type: "pdf",
-          url: "#",
-          size: "2.4 Mo",
-          date: "2026-11-06"
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Cours_TD_Anglais_Early_Reading_Habits_Past_Simple.pdf",
+          size: "495 Ko",
+          date: "2026-12-09"
         },
         {
           id: "res-1-2",
-          title: "TD 1 : Analyse critique de manuels scolaires de français/anglais du primaire",
+          title: "Corrigé Anglais S1 : Early Reading Habits (Version annotée complète)",
+          type: "pdf",
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Corrige_Anglais_S1_Master_PInEP_Early_Reading.pdf",
+          size: "975 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-1-3",
+          title: "Module Anglais (S1) : Inclusive Education in Primary Schools (Challenges & Approaches)",
+          type: "pdf",
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Cours_TD_Anglais_Inclusive_Education_Primary_Schools.pdf",
+          size: "532 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-1-4",
+          title: "Corrigé Anglais S1 : Inclusive Education (Version annotée complète)",
+          type: "pdf",
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Corrige_Anglais_S1_Inclusive_Education_PInEP.pdf",
+          size: "1.0 Mo",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-1-5",
+          title: "Exercice Grammaire : Simple Present vs Present Progressive (Practice)",
           type: "assignment",
-          url: "#",
-          size: "Fiche TD (PDF)",
-          date: "2026-11-13"
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Exercice_Anglais_Simple_Present_vs_Present_Progressive.docx",
+          size: "19 Ko (DOCX)",
+          date: "2026-12-09"
         }
       ]
     },
@@ -202,20 +226,76 @@ const defaultMasterData = {
           title: "Diaporama Séance 2 : Écologie générale, Écosystèmes & Pyramides trophiques",
           type: "pdf",
           url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Cours_Seance2_Ecologie_Ecosystemes_Pr_EL_ALAOUI.pdf",
-          size: "13.1 Mo",
+          size: "2.96 Mo",
           date: "2026-11-14"
         },
         {
           id: "res-2-2",
-          title: "Article de Revue (ScienceDirect) : Carences et excès en micronutriments (Metsu et al., 2023)",
+          title: "Cours Synthèse : Biologie & Écologie Générale — Micronutriments, Écosystèmes & Réseaux trophiques",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Cours_Synthese_Biologie_Ecologie_Generale_Micronutriments.pdf",
+          size: "95 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-2-3",
+          title: "Cours Complet : Biologie des populations et des organismes (Dr. Atoussi Sadek - 57 pages)",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Cours_Biologie_Populations_Organismes_Dr_Atoussi.pdf",
+          size: "13.3 Mo",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-2-4",
+          title: "Fiches Révision Biologie Cellulaire (4 fiches : ATP/Biochimie, Osmose, Eucaryotes/Procaryotes, Cellule Végétale)",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Fiche_Revision_Biochimie_Energetique_Cellulaire_ATP.pdf",
+          size: "4 fiches PDF",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-2-5",
+          title: "Fiches : Composition moléculaire & Niveaux d'organisation du monde vivant",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Cours_Composition_Moleculaire_Matiere_Vivante.pdf",
+          size: "49 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-2-6",
+          title: "Article ScienceDirect + Fiche Bibliographique : Carences et excès en micronutriments (2023)",
           type: "pdf",
           url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Article_Revue_Carences_Exces_Micronutriments_2023.pdf",
           size: "1.76 Mo",
           date: "2026-11-14"
         },
         {
-          id: "res-2-3",
-          title: "Programme officiel des Exposés & Concepts clés d'éveil scientifique (2026-2027)",
+          id: "res-2-7",
+          title: "Zones Humides : Fonctions naturelles et valeurs socio-économiques (Diaporama)",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Cours_Zones_Humides_Fonctions_Naturelles_SocioEconomiques.pptx",
+          size: "551 Ko (PPTX)",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-2-8",
+          title: "Exposé Géodynamique : Tectonique des plaques et volcanisme (26 slides)",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Expose_Geodynamique_Tectonique_Plaques_Volcanisme.pptx",
+          size: "6.0 Mo (PPTX)",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-2-9",
+          title: "Exposé Santé : Pollution, Asthme et Cancer chez l'enfant (24 slides)",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Expose_SVT_Pollution_Asthme_Cancer_Sante_Enfant.pptx",
+          size: "24.1 Mo (PPTX)",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-2-10",
+          title: "Programme officiel des Exposés & Répartition SVT (XLSX + DOCX)",
           type: "assignment",
           url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Programme_Officiel_Exposes_Sciences1_2026_2027.xlsx",
           size: "54 Ko",
@@ -240,19 +320,67 @@ const defaultMasterData = {
       resources: [
         {
           id: "res-3-1",
-          title: "Cours Séance 1 : أدب الطفل - تعريفات ومناقشات (Définitions, statuts et débats)",
+          title: "Cours Complet (51 slides) : Littérature d'enfance et de jeunesse - Repères & Didactique (Pr. Omar Benjelloun)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Cours_Complet_Litterature_Jeunesse_Pr_Omar_Benjelloun.pptx",
+          size: "148 Ko (PPTX)",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-3-2",
+          title: "Séance Pratique : L'album de jeunesse en classe — The Rabbit Listened (Cori Doerrfeld)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Seance_Pratique_Album_Jeunesse_The_Rabbit_Listened.pdf",
+          size: "380 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-3-3",
+          title: "Cours Séance 1 : أدب الطفل - تعريفات ومناقشات (Définitions, statuts et débats - Pr. Bouazza)",
           type: "pdf",
           url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Cours_Seance1_Definitions_Debats_Pr_BOUAZZA.pdf",
           size: "782 Ko",
           date: "2026-11-02"
         },
         {
-          id: "res-3-2",
+          id: "res-3-4",
+          title: "Cours : أدب الطفل من النشاط الثقافي إلى إشكالية الخطاب الأدبي (10 pages)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Cours_Adab_Al_Tifl_Activite_Culturelle_Discours_Litteraire.pdf",
+          size: "100 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-3-5",
+          title: "Polycopié : محاضرات مادة أدب الأطفال — Dr. Ahmed Hussein Al-Sharifi (67 pages, 2024)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Polycopie_Lectures_Adab_Al_Atfal_Dr_Al_Sharifi_2024.pdf",
+          size: "1.6 Mo",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-3-6",
+          title: "Ouvrage : أدب الأطفال: أهدافه وسماته — Mohammed Hassan Brighich (260 pages)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Livre_Adab_Al_Atfal_Ahdafuhu_Wa_Simatuhu_Brighich.pdf",
+          size: "9.0 Mo",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-3-7",
           title: "Ouvrage de Référence : في أدب الأطفال (Dr. Ali Al-Hadidi - 330 pages)",
           type: "pdf",
           url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Livre_Reference_Fi_Adab_Al_Atfal_Dr_Ali_Al_Hadidi.pdf",
           size: "8.7 Mo",
           date: "2026-11-22"
+        },
+        {
+          id: "res-3-8",
+          title: "Synthèse : Morphologie du conte (Vladimir Propp, 118p) & Bienfaits de la littérature jeunesse",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Resume_Morphologie_du_Conte_Vladimir_Propp.pdf",
+          size: "2.2 Mo",
+          date: "2026-12-09"
         }
       ]
     },
@@ -273,6 +401,22 @@ const defaultMasterData = {
       resources: [
         {
           id: "res-4-1",
+          title: "Cours Complet d'Informatique & Python (100 pages) — Variables, Boucles, Listes, Fonctions, Numérique",
+          type: "pdf",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Cours_Complet_Informatique_Python_100pages_2026_2027.pdf",
+          size: "3.36 Mo",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-4-2",
+          title: "Exemples Séance 1 (Jupyter) : input(), print() formaté et conditions if/else",
+          type: "code",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Exemples_Seance1_Python_Input_Print_If.pdf",
+          size: "67 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-4-3",
           title: "TD 2 : Instructions de base (Booléens, tables de vérité, conditions 'if' et variables)",
           type: "pdf",
           url: "cours/04_Python_Algorithmique_Pr_CHADLI/TD2_Instructions_Base_Variables_Booleens.pdf",
@@ -280,12 +424,20 @@ const defaultMasterData = {
           date: "2026-11-14"
         },
         {
-          id: "res-4-2",
-          title: "TP 1 : Prise en main Python & Exercices corrigés (Variables & Opérateurs)",
+          id: "res-4-4",
+          title: "Corrigé Officiel du TD 2 : Instructions de base en Python (4 pages)",
           type: "code",
-          url: "#",
-          size: "Jupyter (.ipynb)",
-          date: "2026-11-09"
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/TD2_Corrige_Instructions_Base_Python.pdf",
+          size: "8 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-4-5",
+          title: "Présentation Ch. 1 : Introduction à Python (Gaddis)",
+          type: "pdf",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Cours_Ch1_Introduction_Python_Gaddis.ppt",
+          size: "885 Ko (PPT)",
+          date: "2026-12-09"
         }
       ]
     },
@@ -306,19 +458,43 @@ const defaultMasterData = {
       resources: [
         {
           id: "res-5-1",
-          title: "Cours 1 : La théorie opératoire de Jean Piaget (Les 4 stades du développement)",
+          title: "Cours Pr. Hamza Salah (ENS S1) : مقدمة في علم النفس النمو وعلم النفس التربوي (8 pages)",
           type: "pdf",
-          url: "#",
-          size: "2.9 Mo",
-          date: "2026-11-03"
+          url: "cours/05_Psychologie_Enfant_Pr_SALAH/Cours_Intro_Psychologie_Enfant_Developpement_Education_Pr_Salah.pdf",
+          size: "156 Ko",
+          date: "2026-12-09"
         },
         {
           id: "res-5-2",
-          title: "TD 1 : Étude de cas cliniques et analyse des comportements d'élèves en difficulté",
-          type: "assignment",
-          url: "#",
-          size: "Fiche TD (PDF)",
-          date: "2026-11-10"
+          title: "Ouvrage de Référence : Psychologie du développement de l'enfant — Papalia & Martorell (9e éd., 356p)",
+          type: "pdf",
+          url: "cours/05_Psychologie_Enfant_Pr_SALAH/Livre_Psychologie_Developpement_Enfant_9e_Papalia_356p.pdf",
+          size: "19.2 Mo",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-5-3",
+          title: "Chapitre 7 (Papalia) : Développement physique, cognitif, Piaget & mémoire (34 pages)",
+          type: "pdf",
+          url: "cours/05_Psychologie_Enfant_Pr_SALAH/Chapitre7_Developpement_Physique_Cognitif_Papalia_34p.pdf",
+          size: "1.56 Mo",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-5-4",
+          title: "Introduction à la psychologie du développement (Tourrette & Guidetti, 4e éd. - 29 pages)",
+          type: "pdf",
+          url: "cours/05_Psychologie_Enfant_Pr_SALAH/Extrait_Intro_Psychologie_Developpement_Tourrette_Guidetti.pdf",
+          size: "957 Ko",
+          date: "2026-12-09"
+        },
+        {
+          id: "res-5-5",
+          title: "Résumé détaillé : An Introduction to Child Psychology (Charles W. Waddell - 12 chapitres)",
+          type: "pdf",
+          url: "cours/05_Psychologie_Enfant_Pr_SALAH/Resume_An_Introduction_to_Child_Psychology_Waddell.pdf",
+          size: "18 Ko",
+          date: "2026-12-09"
         }
       ]
     },
@@ -339,19 +515,19 @@ const defaultMasterData = {
       resources: [
         {
           id: "res-6-1",
-          title: "Cours 1 : Les bases psycholinguistiques de l'acquisition du vocabulaire et de la syntaxe",
+          title: "Cours Complet (73 slides) : Développement cognitif et mécanisme d'acquisition des langues (Pr. Mounir Bourray)",
           type: "pdf",
-          url: "#",
-          size: "3.5 Mo",
-          date: "2026-11-04"
+          url: "cours/06_Developpement_Cognitif_Acquisition_Langues_Pr_SAIDI_AMRANI/Cours_Complet_Developpement_Cognitif_Acquisition_Langues_73slides_Pr_Bourray.pptx",
+          size: "224 Ko (PPTX)",
+          date: "2026-12-09"
         },
         {
           id: "res-6-2",
-          title: "TD 1 : Analyse comparative de la production langagière d'un enfant monolingue vs bilingue",
-          type: "pdf",
-          url: "#",
-          size: "1.8 Mo",
-          date: "2026-11-11"
+          title: "Programme Officiel des Exposés : Développement cognitif & Acquisition des langues (XLSX)",
+          type: "assignment",
+          url: "cours/06_Developpement_Cognitif_Acquisition_Langues_Pr_SAIDI_AMRANI/Programme_Exposes_Developpement_Cognitif_Acquisition_Langues.xlsx",
+          size: "13 Ko (XLSX)",
+          date: "2026-12-09"
         }
       ]
     },

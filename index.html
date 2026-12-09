@@ -40,14 +40,14 @@
   <div id="auth-overlay" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xl flex items-center justify-center p-4 transition-opacity duration-300">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
       <!-- Glow -->
-      <div class="absolute -right-16 -top-16 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -right-16 -top-16 w-48 h-48 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
       <!-- Header -->
       <div class="text-center space-y-2">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-blue-700 mx-auto flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 font-bold text-2xl tracking-wider">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-slate-900 via-indigo-800 to-blue-700 mx-auto flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 font-bold text-2xl tracking-wider">
           ENS
         </div>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
           Accès Sécurisé - Master PINEP
         </span>
@@ -110,7 +110,7 @@
 
         <button 
           type="submit" 
-          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-700 hover:from-slate-800 hover:to-indigo-600 text-white font-bold shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
           <span>Accéder au Portail</span>
         </button>
@@ -145,13 +145,13 @@
         
         <!-- Brand & Title -->
         <div class="flex items-center space-x-3.5">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-blue-700 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 font-bold text-lg tracking-wider">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-slate-900 via-indigo-800 to-blue-700 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 font-bold text-lg tracking-wider">
             ENS
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                Temps Aménagé
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
+                Master PInEP
               </span>
               <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Session d'automne 2026-2027</span>
             </div>
@@ -171,7 +171,7 @@
             <input 
               id="global-search" 
               type="text" 
-              placeholder="Rechercher cours, TD, prof..." 
+              placeholder="Rechercher cours, matière, prof..." 
               class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border-none focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-200 placeholder-slate-400"
             />
           </div>
@@ -218,7 +218,7 @@
       <input 
         id="global-search-mobile" 
         type="text" 
-        placeholder="Rechercher cours, TD, prof..." 
+        placeholder="Rechercher cours, matière, prof..." 
         class="w-full pl-9 pr-4 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-none focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-200"
       />
     </div>
@@ -230,79 +230,79 @@
     <!-- TOP DASHBOARD STATS WIDGETS -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
           <i data-lucide="book-marked" class="w-5 h-5"></i>
         </div>
         <div>
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Modules Actifs</span>
-          <span class="text-lg font-extrabold text-slate-900 dark:text-white">7 Modules</span>
+          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Matières (S1)</span>
+          <span class="text-lg font-extrabold text-slate-900 dark:text-white">7 Matières</span>
         </div>
       </div>
 
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-          <i data-lucide="users" class="w-5 h-5"></i>
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
         </div>
         <div>
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Promotion PINEP</span>
-          <span class="text-lg font-extrabold text-slate-900 dark:text-white">33 Étudiants</span>
+          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Corps Professoral</span>
+          <span class="text-lg font-extrabold text-slate-900 dark:text-white">7 Professeurs</span>
         </div>
       </div>
 
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-          <i data-lucide="map-pin" class="w-5 h-5"></i>
+        <div class="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+          <i data-lucide="files" class="w-5 h-5"></i>
         </div>
         <div>
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Salle Principale</span>
-          <span class="text-lg font-extrabold text-slate-900 dark:text-white">Salle C6 (ENS)</span>
+          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Cours Classés</span>
+          <span class="text-lg font-extrabold text-slate-900 dark:text-white" id="stat-total-docs">35+ Supports</span>
         </div>
       </div>
 
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-          <i data-lucide="video" class="w-5 h-5"></i>
+        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+          <i data-lucide="folder-check" class="w-5 h-5"></i>
         </div>
         <div>
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Format d'Étude</span>
-          <span class="text-lg font-extrabold text-slate-900 dark:text-white">Hybride Mixte</span>
+          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Organisation</span>
+          <span class="text-lg font-extrabold text-slate-900 dark:text-white">Matière (Prof)</span>
         </div>
       </div>
     </div>
 
-    <!-- LIVE SESSION HERO CARD -->
-    <div id="live-status-banner" class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-emerald-500/20 relative overflow-hidden">
-      <div class="absolute -right-12 -top-12 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- HERO CARD -->
+    <div id="live-status-banner" class="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-indigo-500/20 relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-64 h-64 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="space-y-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 live-pulse"></span>
-              Session d'Automne - Semestre 1 (S1)
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+              <span class="w-2 h-2 rounded-full bg-sky-400 live-pulse"></span>
+              Semestre 1 (S1) — Master PInEP
             </span>
             <span class="text-xs text-slate-400 font-medium">ENS Meknès • Université Moulay Ismaïl</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-            Portail Numérique & Organisation Pédagogique
+            Bibliothèque des Cours — Matières & Professeurs
           </h2>
           <p class="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
-            Planning hebdomadaire hybride (Présentiel en Salle C6 & Distanciel), polycopiés de cours, fiches de TD, dates d'examens et annuaire de la promotion.
+            Tous les cours, polycopiés, présentations et ouvrages de référence classés par matière avec le professeur correspondant.
           </p>
-          <div class="pt-1 flex items-center gap-2 text-xs text-emerald-300 font-semibold">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <div class="pt-1 flex items-center gap-2 text-xs text-sky-300 font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
             <span>Réalisé par : <b>Professeur Hassan Mansouri</b> (Boumia - Midelt)</span>
           </div>
         </div>
 
-        <!-- Prochain cours highlight widget -->
-        <div id="upcoming-session-box" class="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/10 min-w-[290px] shadow-inner">
-          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300 flex items-center justify-between">
+        <!-- Quick Summary Widget -->
+        <div id="upcoming-session-box" class="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/10 min-w-[270px] shadow-inner">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-200 flex items-center justify-between">
             <span class="flex items-center gap-1.5">
-              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-              Prochaine Séance
+              <i data-lucide="library" class="w-3.5 h-3.5"></i>
+              Accès Direct
             </span>
-            <span class="text-[10px] bg-emerald-400/20 text-emerald-300 px-2 py-0.5 rounded-full">Au programme</span>
+            <span class="text-[10px] bg-indigo-400/20 text-indigo-200 px-2 py-0.5 rounded-full">À jour</span>
           </div>
           <div id="next-session-content" class="mt-2 text-sm">
             <!-- Injected by JavaScript -->
@@ -311,215 +311,36 @@
       </div>
     </div>
 
-    <!-- REFORMULATED MAIN NAVIGATION & INTERACTIVE TABS -->
-    <div class="space-y-4">
-      
-      <!-- Nav Tabs (Segmented Control style) -->
-      <nav class="flex items-center overflow-x-auto space-x-1.5 bg-slate-200/80 dark:bg-slate-800/80 p-1.5 rounded-2xl text-xs sm:text-sm font-semibold max-w-full">
-        <button id="tab-schedule" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm transition">
-          <i data-lucide="calendar" class="w-4 h-4"></i>
-          <span>Planning & Séances</span>
-        </button>
-        <button id="tab-modules" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>Syllabus & Cours / TD</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-300/80 dark:bg-slate-700">7</span>
-        </button>
-        <button id="tab-exams" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-          <span>Évaluations & Examens</span>
-        </button>
-        <button id="tab-exposes" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-          <i data-lucide="mic" class="w-4 h-4"></i>
-          <span>Séminaires & Exposés</span>
-        </button>
-        <button id="tab-students" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-          <i data-lucide="users" class="w-4 h-4"></i>
-          <span>Promotion & Étudiants</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-300/80 dark:bg-slate-700">33</span>
-        </button>
-        <button id="tab-professors" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-          <span>Équipe Pédagogique</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-300/80 dark:bg-slate-700">7</span>
-        </button>
-      </nav>
-
-      <!-- PRO DYNAMIC FILTERS BAR -->
-      <div id="filter-controls" class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
-        
-        <!-- Format Filter Pills -->
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider pl-1">Format :</span>
-          <button data-filter="all" class="filter-chip px-3.5 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 text-white shadow-xs transition">
-            Tous les formats
-          </button>
-          <button data-filter="in-person" class="filter-chip px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Présentiel (Salle C6)
-          </button>
-          <button data-filter="online" class="filter-chip px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-            Distanciel (En ligne)
-          </button>
+    <!-- VIEW UNIQUE : MATIÈRES & PROFESSEURS (7) -->
+    <section id="view-modules" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+            <i data-lucide="library" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>Matières & Professeurs</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">7</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Sélectionnez une matière pour filtrer, cliquez sur un cours pour le lire en aperçu ou téléchargez-le
+            </p>
+          </div>
         </div>
-
-        <!-- Quick Action / Download PDF -->
-        <div class="flex items-center gap-2">
-          <a href="docs/Emploi_du_Temps_Officiel_S1_PINEP.pdf" download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 transition shadow-xs">
-            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-            <span>Télécharger PDF Officiel ENS</span>
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- VIEW 1: PLANNING & EMPLOI DU TEMPS -->
-    <section id="view-schedule" class="space-y-6">
-      <!-- Schedule Cards Grouped by Days -->
-      <div id="schedule-container" class="space-y-6">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- VIEW 2: SYLLABUS, COURS & TRAVAUX DIRIGÉS (TD / TP) -->
-    <section id="view-modules" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-        <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="library" class="w-5 h-5 text-emerald-600"></i>
-            <span>7 Modules Fondamentaux & Ressources de Travaux Dirigés</span>
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Téléchargez les fiches de TD, les exercices corrigés, les notebooks Python et les polycopiés de cours
-          </p>
-        </div>
-        <button id="btn-add-resource-quick" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition shrink-0">
+        <button id="btn-add-resource-quick" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition shrink-0">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Déposer un Support / TD</span>
+          <span>Ajouter un Cours</span>
         </button>
       </div>
 
-      <!-- Modules Grid -->
-      <div id="modules-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Professor / Subject Filter Pills -->
+      <div id="professor-filter-pills" class="flex flex-wrap items-center gap-2">
         <!-- Rendered by JS -->
       </div>
-    </section>
 
-    <!-- VIEW 3: ÉVALUATIONS & CALENDRIER DES EXAMENS -->
-    <section id="view-exams" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-        <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="calendar-check-2" class="w-5 h-5 text-rose-500"></i>
-            <span>Calendrier Prévisionnel des Évaluations (Session Janvier 2027)</span>
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Détail des dates d'épreuves, horaires, coefficients et formats (Écrit, TP Machine, QCM, Soutenance)
-          </p>
-        </div>
-        <button id="btn-add-exam" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition shrink-0">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Programmer une Épreuve</span>
-        </button>
-      </div>
-
-      <!-- Exams Cards Grid -->
-      <div id="exams-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- VIEW 4: SÉMINAIRES & EXPOSÉS DE RECHERCHE -->
-    <section id="view-exposes" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-        <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="presentation" class="w-5 h-5 text-indigo-500"></i>
-            <span>Séminaires, Travaux de Recherche & Exposés en Binômes</span>
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Répartition des thématiques par matière, binômes d'étudiants, dates de passage et supports
-          </p>
-        </div>
-        <button id="btn-add-expose" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition shrink-0">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Planifier un Exposé</span>
-        </button>
-      </div>
-
-      <!-- Exposes Table / Cards -->
-      <div id="exposes-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- VIEW 5: PROMOTION & ÉTUDIANTS (33 INSCRITS) -->
-    <section id="view-students" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-        <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="users-2" class="w-5 h-5 text-teal-600"></i>
-            <span>Annuaire Officiel de la Promotion (33 Étudiants)</span>
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Liste complète avec ville d'origine et parcours académique d'accès
-          </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <a href="docs/Liste_Officielle_Etudiants_Master_PINEP.docx" download class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
-            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-            <span>Télécharger Word (.docx)</span>
-          </a>
-          <button id="btn-add-student" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition">
-            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-            <span>Ajouter</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- City Filter Bar for Students -->
-      <div id="student-city-filters" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-        <!-- Injected dynamically by JS (Toutes, Meknès, Midelt, Fès, Boumia, etc.) -->
-      </div>
-
-      <!-- Students Table Card -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-800/80 text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
-              <tr>
-                <th class="px-5 py-3.5 text-center w-12">#</th>
-                <th class="px-6 py-3.5">Étudiant (Nom & Prénom)</th>
-                <th class="px-6 py-3.5">Ville / Origine</th>
-                <th class="px-6 py-3.5">Spécialité & Parcours d'origine</th>
-              </tr>
-            </thead>
-            <tbody id="students-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/60">
-              <!-- Rendered by JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 6: ÉQUIPE PÉDAGOGIQUE & PROFESSEURS -->
-    <section id="view-professors" class="hidden space-y-6">
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
-          <span>Corps Professoral & Responsables Pédagogiques (ENS Meknès)</span>
-        </h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          7 Enseignants-chercheurs intervenants lors de la session d'automne (Semestre 1)
-        </p>
-      </div>
-
-      <!-- Professors Grid -->
-      <div id="professors-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Modules Grid (Pro 2-column executive layout) -->
+      <div id="modules-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Rendered by JS -->
       </div>
     </section>
@@ -888,6 +709,43 @@
             <span>Importer une mise à jour (JSON)</span>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW DOCUMENT -->
+  <div id="modal-preview" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span id="preview-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 shrink-0">Document</span>
+            <span id="preview-meta" class="text-xs text-slate-500 dark:text-slate-400 truncate"></span>
+          </div>
+          <h4 id="preview-title" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate mt-0.5">
+            Aperçu du document
+          </h4>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="preview-open-btn" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Nouvel onglet</span>
+          </a>
+          <a id="preview-download-btn" href="#" download class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Télécharger</span>
+          </a>
+          <button id="btn-close-preview" title="Fermer l'aperçu (Échap)" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div id="preview-body" class="flex-1 bg-slate-100 dark:bg-slate-950 relative overflow-hidden flex items-center justify-center">
+        <!-- Rendered dynamically by JS -->
       </div>
     </div>
   </div>

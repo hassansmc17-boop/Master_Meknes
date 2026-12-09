@@ -8,10 +8,13 @@ Portail moderne, réactif et clé en main conçu pour organiser, suivre et révi
 ---
 
 ## 📚 Bibliothèque des Cours Classés par Professeur (Dossier `cours/`)
-* **00_Cadre_General_Master_PINEP** : Descriptif officiel du programme Master PInEP (S1 à S4, crédits, PFE).
-* **02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI** : Diaporama Séance 2 (Écologie, écosystèmes, sols, pyramides trophiques), article de synthèse sur les micronutriments (ScienceDirect 2023) et programme officiel des exposés.
-* **03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA** : Support de cours Séance 1 (أدب الطفل: تعريفات ومناقشات) et ouvrage de référence fondamental *في أدب الأطفال* du Dr. Ali Al-Hadidi (330 pages).
-* **04_Python_Algorithmique_Pr_CHADLI** : Fiche TD 2 (Instructions de base, booléens, conditions et variables).
+* **00_Cadre_General_Master_PINEP** : Descriptif officiel du programme Master PInEP (S1 à S4), Calendrier académique officiel 2026-2027, répartition des groupes d'exposés, et dossier *Morocco's Pioneer Schools (Al-Madrasa Al-Raida)*.
+* **01_Langues_Etrangeres_Pr_LAABIDI** : Module Anglais S1 (*Early Reading Habits* + corrigé annoté, *Inclusive Education* + corrigé annoté, grammaire *Simple Present vs Present Progressive*).
+* **02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI** : Diaporama Séance 2 (Écologie, écosystèmes, sols, pyramides trophiques), Cours Synthèse Écologie & Micronutriments, Biologie des populations (57p), 4 Fiches de révision Biologie cellulaire & Biochimie (ATP, Osmose, Monde vivant), Zones humides, Exposés (Tectonique & Volcanisme, Santé/Asthme/Cancer), article ScienceDirect + fiche bibliographique, et programme officiel des exposés.
+* **03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA** : Cours complet (51 slides, Pr. Omar Benjelloun), Séance pratique sur l'album *The Rabbit Listened*, support Séance 1 (Pr. Bouazza), *أدب الطفل من النشاط الثقافي إلى إشكالية الخطاب الأدبي*, polycopié Dr. Al-Sharifi (67p), ouvrages *في أدب الأطفال* (Dr. Ali Al-Hadidi, 330p) & *أدب الأطفال: أهدافه وسماته* (Brighich, 260p), et synthèse *Morphologie du conte* (Propp, 118p).
+* **04_Python_Algorithmique_Pr_CHADLI** : Cours complet d'Informatique & Python (100 pages), Exemples Séance 1 (`input`/`print`/`if`), Fiche TD 2 + **Corrigé officiel TD 2**, et Introduction Python (Gaddis).
+* **05_Psychologie_Enfant_Pr_SALAH** : Cours Pr. Hamza Salah (مقدمة في علم النفس النمو وعلم النفس التربوي), ouvrage complet *Psychologie du développement de l'enfant* (Papalia & Martorell, 9e éd., 356p + Chapitre 7 extrait), extrait Tourrette & Guidetti (29p), et résumé Waddell (12 chapitres).
+* **06_Developpement_Cognitif_Acquisition_Langues_Pr_SAIDI_AMRANI** : Cours complet (73 slides, Pr. Mounir Bourray) et programme officiel des exposés.
 * **docs/Guide_Preparation_Examens_S1_PINEP.md** : Fiche complète de préparation aux examens du Semestre 1.
 
 ---

@@ -3,7 +3,7 @@
  * Application Logic, Authentication & Ultra-Dynamic UI
  */
 
-const STORAGE_KEY = 'ens_meknes_master_pinep_v5';
+const STORAGE_KEY = 'ens_meknes_master_pinep_v6';
 const THEME_KEY = 'ens_theme_mode';
 const AUTH_STORAGE_KEY = 'ens_pinep_auth_user_v4';
 
@@ -31,8 +31,8 @@ let appData = null;
 let currentUser = null;
 let currentFilter = 'all'; // 'all', 'in-person', 'online'
 let searchQuery = '';
-let activeTab = 'schedule';
-let selectedCityFilter = 'all';
+let activeTab = 'modules';
+let selectedProfFilter = 'all';
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -128,11 +128,7 @@ function setupEventListeners() {
 
   // Tabs
   const tabConfigs = [
-    { id: 'tab-schedule', view: 'schedule' },
     { id: 'tab-modules', view: 'modules' },
-    { id: 'tab-exams', view: 'exams' },
-    { id: 'tab-exposes', view: 'exposes' },
-    { id: 'tab-students', view: 'students' },
     { id: 'tab-professors', view: 'professors' }
   ];
 
@@ -351,8 +347,7 @@ function togglePasswordVisibility() {
 }
 
 function switchTab(viewName) {
-  const allTabs = ['schedule', 'modules', 'exams', 'exposes', 'students', 'professors'];
-  const filterControls = document.getElementById('filter-controls');
+  const allTabs = ['modules', 'professors'];
 
   allTabs.forEach(name => {
     const btn = document.getElementById(`tab-${name}`);
@@ -375,23 +370,13 @@ function switchTab(viewName) {
     activeView.classList.remove('hidden');
   }
 
-  if (viewName === 'schedule') {
-    filterControls?.classList.remove('hidden');
-  } else {
-    filterControls?.classList.add('hidden');
-  }
-
   renderView(viewName);
   lucide.createIcons();
 }
 
 function renderView(viewName) {
   switch (viewName) {
-    case 'schedule': renderSchedule(); break;
     case 'modules': renderModules(); break;
-    case 'exams': renderExams(); break;
-    case 'exposes': renderExposes(); break;
-    case 'students': renderStudents(); break;
     case 'professors': renderProfessors(); break;
   }
 }
@@ -399,56 +384,35 @@ function renderView(viewName) {
 // Master Render
 function renderAll() {
   renderUpcomingBanner();
-  renderSchedule();
+  renderProfessorFilterPills();
   renderModules();
-  renderExams();
-  renderExposes();
-  renderStudentCityFilters();
-  renderStudents();
   renderProfessors();
   populateModuleSelects();
   lucide.createIcons();
 }
 
-// 1. Prochain cours / Upcoming banner
+// 1. Résumé Bibliothèque / Accès Direct Hero Box
 function renderUpcomingBanner() {
   const container = document.getElementById('next-session-content');
+  const totalDocsEl = document.getElementById('stat-total-docs');
+  const totalDocs = appData.modules.reduce((acc, m) => acc + (m.resources ? m.resources.length : 0), 0);
+
+  if (totalDocsEl) {
+    totalDocsEl.textContent = `${totalDocs} Supports`;
+  }
   if (!container) return;
 
-  const now = new Date();
-  const dayOfWeek = now.getDay();
-  const mappedDay = dayOfWeek === 0 ? 7 : dayOfWeek;
-  const upcomingToday = appData.schedule.find(s => s.dayIndex === mappedDay);
-  const nextSession = upcomingToday || appData.schedule[0];
-
-  if (nextSession) {
-    const isOnline = nextSession.mode === 'online';
-    container.innerHTML = `
-      <div class="font-extrabold text-white text-base leading-snug">${nextSession.module}</div>
-      <div class="text-xs text-slate-300 mt-1 flex items-center gap-1.5">
-        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span>${nextSession.professor}</span>
-      </div>
-      <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/10 text-xs">
-        <span class="text-slate-300 flex items-center gap-1 font-mono text-[11px]">
-          <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> ${nextSession.day} • ${nextSession.time}
-        </span>
-        <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px] ${
-          isOnline 
-            ? 'bg-blue-500/20 text-blue-300 border border-blue-400/30' 
-            : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-        }">
-          ${isOnline ? '💻 En Ligne' : '📍 ' + (nextSession.location || 'Salle C6')}
-        </span>
-      </div>
-      ${isOnline && nextSession.meetingLink ? `
-        <a href="${nextSession.meetingLink}" target="_blank" class="mt-2.5 w-full flex items-center justify-center gap-1.5 py-2 px-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-xs transition">
-          <i data-lucide="video" class="w-3.5 h-3.5"></i>
-          <span>Rejoindre la visio Meet/Teams</span>
-        </a>
-      ` : ''}
-    `;
-  }
+  container.innerHTML = `
+    <div class="font-bold text-base text-white">${totalDocs} Documents Classés</div>
+    <div class="text-xs text-indigo-200 mt-0.5 flex items-center gap-1.5">
+      <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+      <span>Répartis sur ${appData.modules.length} Matières</span>
+    </div>
+    <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
+      <span>Format : PDF, PPTX, DOCX, XLSX</span>
+      <span class="px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-100 font-semibold">Prêt</span>
+    </div>
+  `;
 }
 
 // 2. Planning & Emploi du Temps
@@ -589,80 +553,187 @@ function renderScheduleItem(s) {
   `;
 }
 
-// 3. Modules, Cours & Travaux Dirigés (TD / TP)
+// Filtre par Matière (Professeur entre parenthèses)
+function getShortSubjectLabel(title) {
+  if (title.includes('Sciences 1')) return 'Sciences 1';
+  if (title.includes('Littérature')) return "Littérature d'enfance";
+  if (title.includes('Python')) return 'Python & Algo';
+  if (title.includes('psychologie')) return "Psychologie de l'enfant";
+  if (title.includes('Développement cognitif')) return 'Dév. cognitif & langues';
+  return title;
+}
+
+function getShortProfName(prof) {
+  return prof.replace(/^(Pr\.|Dr\.)\s*/i, '').trim().split(' ').slice(0, 2).join(' ');
+}
+
+function renderProfessorFilterPills() {
+  const container = document.getElementById('professor-filter-pills');
+  if (!container) return;
+
+  const allActive = selectedProfFilter === 'all';
+  let html = `
+    <button onclick="filterByProfessor('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${allActive ? 'bg-slate-900 dark:bg-indigo-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400'}">
+      Toutes les matières (${appData.modules.length})
+    </button>
+  `;
+
+  html += appData.modules.map(m => {
+    const isActive = selectedProfFilter === m.id;
+    const count = m.resources ? m.resources.length : 0;
+    const shortTitle = getShortSubjectLabel(m.title);
+    const shortProf = getShortProfName(m.professor);
+    return `
+      <button onclick="filterByProfessor('${m.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${isActive ? 'bg-slate-900 dark:bg-indigo-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400'}">
+        <span>${shortTitle} <span class="opacity-75 font-normal">(${shortProf})</span></span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${count}</span>
+      </button>
+    `;
+  }).join('');
+
+  container.innerHTML = html;
+}
+
+window.filterByProfessor = function(moduleId) {
+  selectedProfFilter = moduleId;
+  renderProfessorFilterPills();
+  renderModules();
+};
+
+const MODULE_THEMES = {
+  emerald: { bar: 'from-emerald-500 to-teal-600', avatar: 'from-emerald-600 to-teal-700', badge: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900', text: 'text-emerald-700 dark:text-emerald-400' },
+  blue:    { bar: 'from-blue-500 to-indigo-600',  avatar: 'from-blue-600 to-indigo-700',  badge: 'bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-900',       text: 'text-blue-700 dark:text-blue-400' },
+  amber:   { bar: 'from-amber-500 to-orange-600', avatar: 'from-amber-500 to-orange-600', badge: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900',   text: 'text-amber-700 dark:text-amber-400' },
+  indigo:  { bar: 'from-indigo-500 to-violet-600',avatar: 'from-indigo-600 to-violet-700',badge: 'bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-900',text: 'text-indigo-700 dark:text-indigo-400' },
+  rose:    { bar: 'from-rose-500 to-pink-600',    avatar: 'from-rose-600 to-pink-700',    badge: 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-900',       text: 'text-rose-700 dark:text-rose-400' },
+  teal:    { bar: 'from-teal-500 to-cyan-600',    avatar: 'from-teal-600 to-cyan-700',    badge: 'bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-900',       text: 'text-teal-700 dark:text-teal-400' },
+  purple:  { bar: 'from-purple-500 to-fuchsia-600',avatar: 'from-purple-600 to-fuchsia-700',badge: 'bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-900',text: 'text-purple-700 dark:text-purple-400' }
+};
+
+function getProfInitials(name) {
+  const cleaned = name.replace(/^(Pr\.|Dr\.)\s*/i, '').trim();
+  return cleaned.split(/\s+/).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+}
+
+// 3. Professeurs & Matières (Design Pro)
 function renderModules() {
   const container = document.getElementById('modules-container');
   if (!container) return;
 
   let modules = appData.modules;
+
+  if (selectedProfFilter !== 'all') {
+    modules = modules.filter(m => m.id === selectedProfFilter);
+  }
+
   if (searchQuery) {
     modules = modules.filter(m => 
       m.title.toLowerCase().includes(searchQuery) ||
       m.professor.toLowerCase().includes(searchQuery) ||
-      m.code.toLowerCase().includes(searchQuery)
+      m.code.toLowerCase().includes(searchQuery) ||
+      (m.resources || []).some(r => r.title.toLowerCase().includes(searchQuery))
     );
   }
 
-  container.innerHTML = modules.map(m => `
-    <div class="card-hover bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-6 flex flex-col justify-between transition">
-      <div>
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="text-xs font-mono font-extrabold px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">
-            ${m.code}
-          </span>
-          <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1">
-            <i data-lucide="clock" class="w-3 h-3"></i>
-            ${m.daySlot}
-          </span>
-        </div>
+  if (modules.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl p-12 text-center border border-slate-200 dark:border-slate-800">
+        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">Aucun cours ou professeur trouvé pour cette recherche.</p>
+      </div>
+    `;
+    lucide.createIcons();
+    return;
+  }
 
-        <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug mb-1.5">
-          ${m.title}
-        </h4>
+  const isSingleFocus = modules.length === 1;
 
-        <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-3">
-          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-          <span>${m.professor}</span>
-        </div>
+  container.innerHTML = modules.map(m => {
+    const resCount = m.resources ? m.resources.length : 0;
 
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-          ${m.description}
-        </p>
+    return `
+      <div class="${isSingleFocus ? 'lg:col-span-2 max-w-4xl mx-auto w-full' : ''} card-hover bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden">
+        <!-- Subtle Pro Top Accent -->
+        <div class="h-1 w-full bg-gradient-to-r from-slate-800 via-indigo-600 to-blue-600"></div>
 
-        <!-- Supports de cours & TD -->
-        <div class="border-t border-slate-100 dark:border-slate-800/80 pt-3.5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Supports & Fiches TD (${m.resources ? m.resources.length : 0})
-            </span>
-            <button onclick="openAddResourceForModule('${m.id}')" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold flex items-center gap-1">
-              <i data-lucide="plus" class="w-3 h-3"></i> Ajouter
-            </button>
-          </div>
-
-          <div class="space-y-2">
-            ${(m.resources || []).map(r => `
-              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-slate-800 transition text-xs group border border-slate-100 dark:border-slate-800/60">
-                <span class="flex items-center gap-2 truncate text-slate-700 dark:text-slate-200 font-semibold group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
-                  <i data-lucide="${getResourceIcon(r.type)}" class="w-3.5 h-3.5 shrink-0 text-emerald-600"></i>
-                  <span class="truncate">${r.title}</span>
+        <div class="p-6 flex-1 flex flex-col">
+          <!-- Subject + Prof in Parentheses Header -->
+          <div class="flex items-start justify-between gap-4 mb-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+                  ${m.code}
                 </span>
-                <span class="text-[10px] text-slate-400 shrink-0 ml-2 font-mono bg-white dark:bg-slate-700 px-1.5 py-0.5 rounded">${r.size || 'Doc'}</span>
+                <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                  ${resCount} support${resCount > 1 ? 's' : ''}
+                </span>
               </div>
-            `).join('')}
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                ${m.title}
+                <span class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 block sm:inline sm:ml-1">(${m.professor})</span>
+              </h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1.5">
+                ${m.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- Courses List -->
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Documents de cours (${resCount})
+              </span>
+              <button onclick="openAddResourceForModule('${m.id}')" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-bold flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ajouter
+              </button>
+            </div>
+
+            <div class="space-y-2 ${isSingleFocus ? '' : 'max-h-72 overflow-y-auto pr-1'}">
+              ${(m.resources || []).map(r => {
+                const hasLink = r.url && r.url !== '#';
+                const ext = hasLink ? r.url.split('?')[0].split('.').pop().toUpperCase() : '';
+                return `
+                  <div ${hasLink ? `onclick="openDocumentPreview('${m.id}', '${r.id}')"` : ''} title="${r.title}" class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 hover:bg-indigo-50/70 dark:hover:bg-slate-800 transition text-xs group border border-slate-200/60 dark:border-slate-700/50 ${hasLink ? 'cursor-pointer' : 'opacity-60'}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="${getResourceIcon(r.type)}" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-semibold text-slate-800 dark:text-slate-100 truncate group-hover:text-indigo-700 dark:group-hover:text-indigo-300">
+                          ${r.title}
+                        </div>
+                        <div class="text-[10px] text-slate-400 font-mono flex items-center gap-2 mt-0.5">
+                          ${ext ? `<span class="font-bold text-slate-500 dark:text-slate-300">${ext}</span> •` : ''}
+                          <span>${r.size || 'Document'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    ${hasLink ? `
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); openDocumentPreview('${m.id}', '${r.id}')" title="Lire / Aperçu" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 font-semibold text-[11px] transition">
+                          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                          <span class="hidden sm:inline">Lire</span>
+                        </button>
+                        <a href="${r.url}" download onclick="event.stopPropagation();" title="Télécharger" class="p-1.5 rounded-xl bg-slate-900 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-xs transition">
+                          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        </a>
+                      </div>
+                    ` : `
+                      <span class="shrink-0 text-[10px] font-semibold px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-700/70 text-slate-500 dark:text-slate-400">
+                        En attente de fichier
+                      </span>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
         </div>
       </div>
-
-      <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-        <span class="text-slate-400 font-medium">📍 Salle C6</span>
-        <button onclick="openAddResourceForModule('${m.id}')" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
-          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-          <span>Déposer un document</span>
-        </button>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   lucide.createIcons();
 }
@@ -906,18 +977,17 @@ function renderStudents() {
   lucide.createIcons();
 }
 
-// 7. Équipe Pédagogique & Professeurs
+// 7. Professeurs & Matières
 function renderProfessors() {
   const container = document.getElementById('professors-container');
   if (!container) return;
 
   const profs = appData.modules.map(m => ({
+    id: m.id,
     name: m.professor,
-    email: m.email || '',
     module: m.title,
     code: m.code,
-    slot: m.daySlot,
-    room: m.room || 'Salle C6'
+    docsCount: m.resources ? m.resources.length : 0
   }));
 
   container.innerHTML = profs.map(p => `
@@ -929,7 +999,7 @@ function renderProfessors() {
           </div>
           <div>
             <h4 class="font-extrabold text-slate-900 dark:text-white text-base leading-snug">${p.name}</h4>
-            <span class="text-xs text-emerald-600 dark:text-emerald-400 font-bold">Enseignant-Chercheur (ENS Meknès)</span>
+            <span class="text-xs text-emerald-600 dark:text-emerald-400 font-bold">Professeur • ENS Meknès</span>
           </div>
         </div>
 
@@ -939,27 +1009,30 @@ function renderProfessors() {
             <span class="font-bold text-slate-800 dark:text-slate-200">${p.module} (${p.code})</span>
           </div>
           <div class="flex items-center gap-2">
-            <i data-lucide="calendar" class="w-4 h-4 text-slate-400 shrink-0"></i>
-            <span>${p.slot}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 shrink-0"></i>
-            <span>${p.room}</span>
+            <i data-lucide="files" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            <span>${p.docsCount} support(s) de cours disponibles</span>
           </div>
         </div>
       </div>
 
-      <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-        <span class="text-slate-400 italic flex items-center gap-1.5">
-          <i data-lucide="mail" class="w-3.5 h-3.5 opacity-50"></i>
-          Email : En attente de communication
-        </span>
+      <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end text-xs">
+        <button onclick="openProfessorCourses('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+          <span>Voir les cours</span>
+        </button>
       </div>
     </div>
   `).join('');
 
   lucide.createIcons();
 }
+
+window.openProfessorCourses = function(moduleId) {
+  selectedProfFilter = moduleId;
+  activeTab = 'modules';
+  switchTab('modules');
+  renderProfessorFilterPills();
+};
 
 // Interactive Toggle Mode
 window.toggleSessionMode = function(sessionId) {
@@ -1040,6 +1113,18 @@ function setupModals() {
   document.getElementById('btn-sync-modal')?.addEventListener('click', () => modalSync?.classList.remove('hidden'));
   document.getElementById('btn-close-sync')?.addEventListener('click', () => modalSync?.classList.add('hidden'));
   document.getElementById('btn-export-json')?.addEventListener('click', exportDataAsJSON);
+
+  // Preview Modal
+  const modalPreview = document.getElementById('modal-preview');
+  document.getElementById('btn-close-preview')?.addEventListener('click', closeDocumentPreview);
+  modalPreview?.addEventListener('click', (e) => {
+    if (e.target === modalPreview) closeDocumentPreview();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalPreview && !modalPreview.classList.contains('hidden')) {
+      closeDocumentPreview();
+    }
+  });
   document.getElementById('btn-trigger-import')?.addEventListener('click', () => document.getElementById('input-import-json')?.click());
   document.getElementById('input-import-json')?.addEventListener('change', handleImportJSON);
 
@@ -1310,3 +1395,83 @@ function handleImportJSON(e) {
   };
   reader.readAsText(file);
 }
+
+// Document Preview (Lecture en ligne sans télécharger ou Téléchargement au choix)
+window.openDocumentPreview = function(moduleId, resourceId) {
+  const mod = appData.modules.find(m => m.id === moduleId);
+  if (!mod || !mod.resources) return;
+  const res = mod.resources.find(r => r.id === resourceId);
+  if (!res || !res.url || res.url === '#') return;
+
+  const modal = document.getElementById('modal-preview');
+  const titleEl = document.getElementById('preview-title');
+  const metaEl = document.getElementById('preview-meta');
+  const badgeEl = document.getElementById('preview-badge');
+  const bodyEl = document.getElementById('preview-body');
+  const downloadBtn = document.getElementById('preview-download-btn');
+  const openBtn = document.getElementById('preview-open-btn');
+
+  if (!modal || !bodyEl) return;
+
+  const cleanUrl = encodeURI(res.url);
+  const ext = res.url.split('?')[0].split('.').pop().toLowerCase();
+
+  if (titleEl) titleEl.textContent = res.title;
+  if (metaEl) metaEl.textContent = `${mod.professor} • ${mod.title} • ${res.size || ''}`;
+  if (badgeEl) badgeEl.textContent = ext.toUpperCase();
+  if (downloadBtn) downloadBtn.setAttribute('href', cleanUrl);
+  if (openBtn) openBtn.setAttribute('href', cleanUrl);
+
+  if (ext === 'pdf') {
+    bodyEl.innerHTML = `
+      <iframe 
+        src="${cleanUrl}#toolbar=1&navpanes=0&view=FitH" 
+        class="w-full h-full border-0 bg-white" 
+        title="${res.title}">
+      </iframe>
+    `;
+  } else if (['pptx', 'ppt', 'docx', 'doc', 'xlsx', 'xls'].includes(ext)) {
+    const isPublicHttp = window.location.protocol.startsWith('http') &&
+      !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+
+    if (isPublicHttp) {
+      const fullUrl = new URL(cleanUrl, window.location.href).href;
+      const officeUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fullUrl)}`;
+      bodyEl.innerHTML = `
+        <iframe src="${officeUrl}" class="w-full h-full border-0 bg-white" title="${res.title}"></iframe>
+      `;
+    } else {
+      bodyEl.innerHTML = `
+        <div class="max-w-md mx-auto p-6 text-center space-y-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+            <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
+          </div>
+          <h5 class="font-bold text-base text-slate-900 dark:text-white">Fichier Office (.${ext.toUpperCase()})</h5>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            L'aperçu direct des fichiers PowerPoint, Word et Excel fonctionne automatiquement une fois le site publié en ligne (Cloudflare / GitHub Pages). En mode local, cliquez ci-dessous pour l'ouvrir ou le télécharger.
+          </p>
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <a href="${cleanUrl}" download class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Télécharger (.${ext.toUpperCase()})</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    bodyEl.innerHTML = `
+      <iframe src="${cleanUrl}" class="w-full h-full border-0 bg-white" title="${res.title}"></iframe>
+    `;
+  }
+
+  modal.classList.remove('hidden');
+  lucide.createIcons();
+};
+
+window.closeDocumentPreview = function() {
+  const modal = document.getElementById('modal-preview');
+  const bodyEl = document.getElementById('preview-body');
+  if (modal) modal.classList.add('hidden');
+  if (bodyEl) bodyEl.innerHTML = '';
+};
