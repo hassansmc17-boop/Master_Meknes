@@ -534,6 +534,14 @@ const defaultMasterData = {
           url: "cours/04_Python_Algorithmique_Pr_CHADLI/Examen_2024_2025_Python_NumPy_SciPy_Pr_CHADLI.pdf",
           size: "358 Ko",
           date: "2026-12-25"
+        },
+        {
+          id: "res-4-10",
+          title: "Guide de Révision Examen (Typst) : Synthèse, Exemples Corrigés, Annales 2024-2025 & Quiz",
+          type: "pdf",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Guide_Revision_Examen_Python_Master_PINEP.pdf",
+          size: "PDF Pro",
+          date: "2026-12-25"
         }
       ]
     },
