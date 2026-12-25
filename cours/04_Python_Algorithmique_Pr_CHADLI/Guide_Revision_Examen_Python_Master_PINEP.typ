@@ -42,62 +42,64 @@
 #set par(justify: true, leading: 0.6em)
 #set heading(numbering: "1.1.")
 
-// Palette professionnelle Slate / Indigo
-#let primary = rgb("#1e1b4b")
-#let indigo = rgb("#3730a3")
-#let accent = rgb("#4f46e5")
+// Palette haute lisibilité pour impression Noir & Blanc (zéro gaspillage d'encre)
+#let primary = rgb("#0f172a")
+#let indigo = rgb("#1e293b")
+#let accent = rgb("#334155")
 #let slate-bg = rgb("#f8fafc")
-#let border-col = rgb("#cbd5e1")
-#let ok-bg = rgb("#f0fdf4")
-#let ok-border = rgb("#16a34a")
-#let warn-bg = rgb("#fffbeb")
-#let warn-border = rgb("#d97706")
+#let border-col = rgb("#94a3b8")
+#let ok-bg = rgb("#fafafa")
+#let ok-border = rgb("#1e293b")
+#let warn-bg = rgb("#fafafa")
+#let warn-border = rgb("#475569")
 
 #show heading.where(level: 1): it => {
   v(4pt)
   block(
     width: 100%,
-    fill: primary,
-    inset: (x: 11pt, y: 7pt),
-    radius: 4pt,
+    fill: rgb("#f1f5f9"),
+    stroke: (left: 4pt + primary, bottom: 1pt + primary, top: 0.4pt + border-col, right: 0.4pt + border-col),
+    inset: (x: 10pt, y: 6pt),
+    radius: 2pt,
     breakable: false,
-    text(fill: white, weight: "bold", size: 11.5pt, it),
+    text(fill: primary, weight: "bold", size: 11.2pt, it),
   )
   v(4pt)
 }
 
 #show heading.where(level: 2): it => {
-  v(6pt)
-  text(fill: indigo, weight: "bold", size: 10.3pt, it)
+  v(5pt)
+  text(fill: primary, weight: "bold", size: 10.2pt, underline(offset: 2pt, stroke: 0.6pt + border-col, it))
   v(2pt)
 }
 
 #show raw.where(block: true): it => block(
   width: 100%,
-  fill: rgb("#f1f5f9"),
-  stroke: (left: 3pt + accent, rest: 0.5pt + border-col),
-  inset: 8pt,
-  radius: 3pt,
+  fill: rgb("#f8fafc"),
+  stroke: (left: 2.5pt + primary, rest: 0.5pt + border-col),
+  inset: 7pt,
+  radius: 2pt,
   breakable: false,
-  text(font: ("Consolas", "Courier New"), size: 8.8pt, fill: rgb("#0f172a"), it),
+  text(font: ("Consolas", "Courier New"), size: 8.6pt, fill: rgb("#000000"), it),
 )
 
 #show raw.where(block: false): it => box(
-  fill: rgb("#e2e8f0"),
-  inset: (x: 3pt, y: 1pt),
+  fill: rgb("#f1f5f9"),
+  stroke: 0.3pt + rgb("#cbd5e1"),
+  inset: (x: 2.5pt, y: 1pt),
   radius: 2pt,
-  text(font: ("Consolas", "Courier New"), size: 8.8pt, fill: rgb("#0f172a"), it),
+  text(font: ("Consolas", "Courier New"), size: 8.6pt, fill: rgb("#000000"), it),
 )
 
 #let astuce(titre, corps) = block(
   width: 100%,
   fill: warn-bg,
-  stroke: (left: 3pt + warn-border, rest: 0.5pt + rgb("#fde68a")),
-  inset: 8pt,
-  radius: 3pt,
+  stroke: (left: 3.5pt + warn-border, rest: 0.6pt + border-col),
+  inset: 7.5pt,
+  radius: 2pt,
   breakable: false,
   [
-    #text(weight: "bold", fill: rgb("#92400e"), [⚠ #titre]) \
+    #text(weight: "bold", fill: primary, [⚠ #titre]) \
     #corps
   ],
 )
@@ -105,45 +107,54 @@
 #let corrige(titre, corps) = block(
   width: 100%,
   fill: ok-bg,
-  stroke: (left: 3pt + ok-border, rest: 0.5pt + rgb("#bbf7d0")),
-  inset: 8pt,
-  radius: 3pt,
+  stroke: (left: 3.5pt + ok-border, rest: 0.6pt + border-col),
+  inset: 7.5pt,
+  radius: 2pt,
   breakable: false,
   [
-    #text(weight: "bold", fill: rgb("#166534"), [✓ #titre]) \
+    #text(weight: "bold", fill: primary, [✓ #titre]) \
     #corps
   ],
 )
 
 #let fiche(titre, corps) = block(
   width: 100%,
-  fill: slate-bg,
-  stroke: 0.7pt + border-col,
-  inset: 9pt,
-  radius: 4pt,
+  fill: white,
+  stroke: 0.8pt + primary,
+  inset: 8.5pt,
+  radius: 3pt,
   breakable: false,
   [
-    #text(weight: "bold", fill: indigo, titre) \
+    #text(weight: "bold", fill: primary, titre) \
     #corps
   ],
 )
 
-// Bloc côte-à-côte : Code Python à gauche | Sortie Console (print) à droite
+// Bloc côte-à-côte optimisé Noir & Blanc : Code Python à gauche | Sortie Console (print) à droite
 #let code_sortie(code, sortie) = grid(
   columns: (1.45fr, 1fr),
   gutter: 8pt,
   code,
   block(
     width: 100%,
-    fill: rgb("#0f172a"),
-    stroke: 0.7pt + rgb("#334155"),
-    inset: 8pt,
-    radius: 3pt,
+    fill: white,
+    stroke: (dash: "dashed", paint: primary, thickness: 0.8pt),
+    inset: 0pt,
+    radius: 2pt,
     breakable: false,
     [
-      #text(fill: rgb("#94a3b8"), size: 7.5pt, weight: "bold")[▶ SORTIE CONSOLE (print)]
-      #v(2pt)
-      #text(font: ("Consolas", "Courier New"), size: 8.5pt, fill: rgb("#4ade80"), sortie)
+      #block(
+        width: 100%,
+        fill: rgb("#e2e8f0"),
+        stroke: (bottom: 0.6pt + primary),
+        inset: (x: 7pt, y: 4pt),
+        text(fill: primary, size: 7.5pt, weight: "bold")[▶ SORTIE CONSOLE (print)],
+      )
+      #block(
+        width: 100%,
+        inset: (x: 7pt, y: 6pt),
+        text(font: ("Consolas", "Courier New"), size: 8.6pt, weight: "bold", fill: rgb("#000000"), sortie),
+      )
     ],
   ),
 )
@@ -151,15 +162,16 @@
 // ==================== PAGE 1 : COUVERTURE & SOMMAIRE ====================
 #block(
   width: 100%,
-  fill: primary,
+  fill: rgb("#f8fafc"),
+  stroke: (left: 5pt + primary, rest: 1pt + primary),
   inset: 14pt,
-  radius: 6pt,
+  radius: 4pt,
   [
-    #text(fill: rgb("#a5b4fc"), size: 8.5pt, weight: "bold")[UNIVERSITÉ MOULAY ISMAÏL — ÉCOLE NORMALE SUPÉRIEURE DE MEKNÈS]
+    #text(fill: accent, size: 8.5pt, weight: "bold")[UNIVERSITÉ MOULAY ISMAÏL — ÉCOLE NORMALE SUPÉRIEURE DE MEKNÈS]
     #v(3pt)
-    #text(fill: white, size: 16.5pt, weight: "bold")[Guide Complet de Révision : Algorithmique & Python]
+    #text(fill: primary, size: 16.5pt, weight: "bold")[Guide Complet de Révision : Algorithmique & Python]
     #v(4pt)
-    #text(fill: rgb("#e0e7ff"), size: 9.8pt)[
+    #text(fill: indigo, size: 9.8pt)[
       Master Pédagogie Innovante de l'Enseignement Primaire (M-PINEP) — Semestre 1 \
       Cours reformulé pour débutants • Types d'erreurs • Annales 2024-2025 • Quiz & Fiche Mémo
     ]
@@ -208,11 +220,18 @@ Une *variable* est une case mémoire portant un nom (identifiant) qui stocke une
 
 == Affectation multiple, lecture (`input`) et affichage (`print`)
 En Python (et très souvent dans les sujets du Pr. Chadli), on peut affecter plusieurs variables sur une seule ligne :
-```python
-a, b = 2, 4            # Équivaut à : a = 2 puis b = 4
-s, c = "hello", 0      # s vaut "hello", c vaut 0
-print(a, b, s)         # Affiche : 2 4 hello (séparés par un espace)
-```
+#code_sortie(
+  ```python
+  a, b = 2, 4
+  s, c = "hello", 0
+  print(a, b, s)
+  print("c =", c)
+  ```,
+  [
+    2 4 hello \
+    c = 0
+  ],
+)
 
 == Opérateurs arithmétiques et comparaisons
 #table(
@@ -241,16 +260,22 @@ print(a, b, s)         # Affiche : 2 4 hello (séparés par un espace)
 == Les instructions conditionnelles
 Une condition permet d'exécuter un bloc d'instructions uniquement si un test est vrai. En Python, *l'indentation (4 espaces)* est obligatoire : tout ce qui est décalé à droite appartient au bloc ; dès qu'on revient à la marge, on est sorti du `if / else`.
 
-```python
-note = 12
-if note >= 16:
-    print("Très bien")
-elif note >= 10:
-    print("Validé")        # Exécuté car 12 >= 10
-else:
-    print("Rattrapage")
-print("Fin du test")       # Toujours exécuté (hors indentation)
-```
+#code_sortie(
+  ```python
+  note = 12
+  if note >= 16:
+      print("Très bien")
+  elif note >= 10:
+      print("Validé")
+  else:
+      print("Rattrapage")
+  print("Fin du test")
+  ```,
+  [
+    Validé \
+    Fin du test
+  ],
+)
 
 == La boucle `for` et la fonction `range()`
 La boucle `for` répète un traitement soit un certain nombre de fois avec `range()`, soit pour chaque élément d'une chaîne ou d'une liste.
@@ -268,26 +293,31 @@ La boucle `for` répète un traitement soit un certain nombre de fois avec `rang
 
 == La boucle `while` (Tant que)
 On utilise `while` quand on ne connaît pas d'avance le nombre de répétitions : la boucle continue *tant que* la condition reste vraie.
-```python
-i = 1
-while i <= 3:
-    print(i)
-    i = i + 1              # Indispensable pour éviter une boucle infinie !
-```
+#code_sortie(
+  ```python
+  i = 1
+  while i <= 3:
+      print(i)
+      i = i + 1   # Évite la boucle infinie
+  ```,
+  [
+    1 \
+    2 \
+    3
+  ],
+)
 
 #corrige("Méthode infaillible pour tracer une boucle à l'examen", [
-  *Exercice :* Que va afficher ce code ?
-  ```python
-  s, c = "master", 0
-  for var in s:
-      if var in "aeiou":
-          c = c + 1
-  print(c)
-  ```
-  *Tableau de trace :*
-  - `var = 'm'` (pas voyelle) → `c = 0` | `var = 'a'` (voyelle) → `c = 1` | `var = 's'` → `c = 1`
-  - `var = 't'` → `c = 1` | `var = 'e'` (voyelle) → `c = 2` | `var = 'r'` → `c = 2`
-  *Affichage final :* `2` (affiché une seule fois car `print(c)` est hors de la boucle).
+  #code_sortie(
+    ```python
+    s, c = "master", 0
+    for var in s:
+        if var in "aeiou":
+            c = c + 1
+    print(c)
+    ```,
+    [2 #text(size: 7.8pt, weight: "regular")[(voyelles : 'a', 'e')]],
+  )
 ])
 
 // ==================== PAGE 4 : LISTES, DICTIONNAIRES & FONCTIONS ====================
@@ -297,23 +327,31 @@ while i <= 3:
 == Les listes (`list`) : indices, découpage et parcours
 Une liste regroupe plusieurs valeurs ordonnées entre crochets `[...]`. *Le premier élément porte toujours l'indice `0`.*
 
-```python
-L = ["laptop", "ipad", "iphone", "tablette"]
-print(len(L))      # 4 (longueur de la liste)
-print(L[0])        # "laptop" (1er élément)
-print(L[-1])       # "tablette" (dernier élément)
-print(L[1:3])      # ["ipad", "iphone"] (indice 1 inclus à 3 exclu)
-L.append("pc")     # Ajoute "pc" à la fin de la liste
-```
+#code_sortie(
+  ```python
+  L = ["laptop", "ipad", "iphone", "tablette"]
+  print(len(L))
+  print(L[0], "|", L[-1])
+  print(L[1:3])
+  ```,
+  [
+    4 \
+    laptop | tablette \
+    ['ipad', 'iphone']
+  ],
+)
 
-*Modèle classique à connaître (somme ou comptage dans une liste) :*
-```python
-notes = [12, 14, 9, 15]
-S = 0
-for x in notes:
-    S = S + x
-print("Somme =", S, "Moyenne =", S / len(notes))   # Somme = 50 Moyenne = 12.5
-```
+*Modèle classique à connaître (somme dans une liste) :*
+#code_sortie(
+  ```python
+  notes = [12, 14, 9, 15]
+  S = 0
+  for x in notes:
+      S = S + x
+  print("Somme =", S, "Moy =", S / len(notes))
+  ```,
+  [Somme = 50 Moy = 12.5],
+)
 
 == Les dictionnaires (`dict`) en bref
 Un dictionnaire associe des *clés* à des *valeurs* entre accolades `{...}` :
@@ -675,34 +713,35 @@ Savoir identifier une erreur Python permet de *déboguer rapidement en TP* et d'
   6. *c* (`A.reshape(3, 4)`) #h(1em) | #h(1em) 7. *c* (`3`) #h(1em) | #h(1em) 8. *a* (`M[M > 10]`) #h(1em) | #h(1em) 9. *c* (`plt.bar()`) #h(1em) | #h(1em) 10. *b* (`(x, t)`)
 
   *Solutions des Mini-Exercices :*
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 8pt,
-    [
-      *Mini-Exo 1 :*
-      ```python
-      for i in range(2, 21, 2):
-          print(i)
-      ```
-      *Mini-Exo 3 :*
-      ```python
-      import numpy as np
-      V = np.arange(1, 10)
-      M = V.reshape(3, 3)
-      print(np.sum(M), np.mean(M))
-      ```
-    ],
-    [
-      *Mini-Exo 2 :*
-      ```python
-      notes = [12, 8, 15, 9, 17]
-      nb = 0
-      for n in notes:
-          if n >= 10:
-              nb = nb + 1
-      print("Admis :", nb)   # 3
-      ```
-    ],
+  *Mini-Exo 1 :*
+  #code_sortie(
+    ```python
+    for i in range(2, 21, 2):
+        print(i)
+    ```,
+    [2, 4, 6, ..., 20 #text(size: 7.5pt, weight: "regular")[(1 par ligne)]],
+  )
+  *Mini-Exo 2 :*
+  #code_sortie(
+    ```python
+    notes = [12, 8, 15, 9, 17]
+    nb = 0
+    for n in notes:
+        if n >= 10:
+            nb = nb + 1
+    print("Admis :", nb)
+    ```,
+    [Admis : 3],
+  )
+  *Mini-Exo 3 :*
+  #code_sortie(
+    ```python
+    import numpy as np
+    V = np.arange(1, 10)
+    M = V.reshape(3, 3)
+    print(np.sum(M), np.mean(M))
+    ```,
+    [45 5.0],
   )
 ])
 
