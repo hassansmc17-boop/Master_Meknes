@@ -1,5 +1,5 @@
 // Guide de Révision & Entraînement Examen — Python, NumPy, Matplotlib & SciPy
-// Master PINEP (ENS Meknès) — Semestre 1
+// Master PINEP (ENS Meknès) — Semestre 1 — Édition structurée en 10 pages
 
 #set document(
   title: "Guide de Révision Examen : Algorithmique & Python",
@@ -8,14 +8,14 @@
 
 #set page(
   paper: "a4",
-  margin: (top: 2cm, bottom: 2cm, left: 1.8cm, right: 1.8cm),
+  margin: (top: 1.55cm, bottom: 1.55cm, left: 1.55cm, right: 1.55cm),
   header: context {
     if counter(page).get().first() > 1 [
       #set text(size: 8.5pt, fill: rgb("#64748b"))
       #grid(
         columns: (1fr, 1fr),
         align(left)[Master PINEP — ENS Meknès (S1)],
-        align(right)[Révision Python, NumPy & Examen 2024-2025],
+        align(right)[Guide de Révision Python, NumPy & Examen 2024-2025],
       )
       #line(length: 100%, stroke: 0.4pt + rgb("#cbd5e1"))
     ]
@@ -34,16 +34,17 @@
 
 #set text(
   font: ("Segoe UI", "Calibri", "Arial"),
-  size: 10pt,
+  size: 9.2pt,
   fill: rgb("#1e293b"),
   lang: "fr",
 )
 
-#set par(justify: true, leading: 0.62em)
+#set par(justify: true, leading: 0.6em)
 #set heading(numbering: "1.1.")
 
-// Couleurs thème Slate / Indigo
-#let primary = rgb("#312e81")
+// Palette professionnelle Slate / Indigo
+#let primary = rgb("#1e1b4b")
+#let indigo = rgb("#3730a3")
 #let accent = rgb("#4f46e5")
 #let slate-bg = rgb("#f8fafc")
 #let border-col = rgb("#cbd5e1")
@@ -51,23 +52,23 @@
 #let ok-border = rgb("#16a34a")
 #let warn-bg = rgb("#fffbeb")
 #let warn-border = rgb("#d97706")
-#let code-bg = rgb("#0f172a")
 
 #show heading.where(level: 1): it => {
-  v(10pt)
+  v(4pt)
   block(
     width: 100%,
     fill: primary,
-    inset: (x: 10pt, y: 7pt),
+    inset: (x: 11pt, y: 7pt),
     radius: 4pt,
-    text(fill: white, weight: "bold", size: 12pt, it),
+    breakable: false,
+    text(fill: white, weight: "bold", size: 11.5pt, it),
   )
   v(4pt)
 }
 
 #show heading.where(level: 2): it => {
-  v(7pt)
-  text(fill: accent, weight: "bold", size: 10.5pt, it)
+  v(6pt)
+  text(fill: indigo, weight: "bold", size: 10.3pt, it)
   v(2pt)
 }
 
@@ -75,24 +76,26 @@
   width: 100%,
   fill: rgb("#f1f5f9"),
   stroke: (left: 3pt + accent, rest: 0.5pt + border-col),
-  inset: 9pt,
+  inset: 8pt,
   radius: 3pt,
-  text(font: ("Consolas", "Courier New"), size: 9pt, fill: rgb("#0f172a"), it),
+  breakable: false,
+  text(font: ("Consolas", "Courier New"), size: 8.8pt, fill: rgb("#0f172a"), it),
 )
 
 #show raw.where(block: false): it => box(
   fill: rgb("#e2e8f0"),
   inset: (x: 3pt, y: 1pt),
   radius: 2pt,
-  text(font: ("Consolas", "Courier New"), size: 9pt, fill: rgb("#1e293b"), it),
+  text(font: ("Consolas", "Courier New"), size: 8.8pt, fill: rgb("#0f172a"), it),
 )
 
 #let astuce(titre, corps) = block(
   width: 100%,
   fill: warn-bg,
   stroke: (left: 3pt + warn-border, rest: 0.5pt + rgb("#fde68a")),
-  inset: 9pt,
+  inset: 8pt,
   radius: 3pt,
+  breakable: false,
   [
     #text(weight: "bold", fill: rgb("#92400e"), [⚠ #titre]) \
     #corps
@@ -103,8 +106,9 @@
   width: 100%,
   fill: ok-bg,
   stroke: (left: 3pt + ok-border, rest: 0.5pt + rgb("#bbf7d0")),
-  inset: 9pt,
+  inset: 8pt,
   radius: 3pt,
+  breakable: false,
   [
     #text(weight: "bold", fill: rgb("#166534"), [✓ #titre]) \
     #corps
@@ -117,238 +121,427 @@
   stroke: 0.7pt + border-col,
   inset: 9pt,
   radius: 4pt,
+  breakable: false,
   [
-    #text(weight: "bold", fill: primary, titre) \
+    #text(weight: "bold", fill: indigo, titre) \
     #corps
   ],
 )
 
-// ==================== PAGE DE COUVERTURE / EN-TÊTE ====================
+// Bloc côte-à-côte : Code Python à gauche | Sortie Console (print) à droite
+#let code_sortie(code, sortie) = grid(
+  columns: (1.45fr, 1fr),
+  gutter: 8pt,
+  code,
+  block(
+    width: 100%,
+    fill: rgb("#0f172a"),
+    stroke: 0.7pt + rgb("#334155"),
+    inset: 8pt,
+    radius: 3pt,
+    breakable: false,
+    [
+      #text(fill: rgb("#94a3b8"), size: 7.5pt, weight: "bold")[▶ SORTIE CONSOLE (print)]
+      #v(2pt)
+      #text(font: ("Consolas", "Courier New"), size: 8.5pt, fill: rgb("#4ade80"), sortie)
+    ],
+  ),
+)
+
+// ==================== PAGE 1 : COUVERTURE & SOMMAIRE ====================
 #block(
   width: 100%,
   fill: primary,
-  inset: 16pt,
+  inset: 14pt,
   radius: 6pt,
   [
-    #text(fill: rgb("#c7d2fe"), size: 9pt, weight: "bold")[UNIVERSITÉ MOULAY ISMAÏL — ÉCOLE NORMALE SUPÉRIEURE DE MEKNÈS]
+    #text(fill: rgb("#a5b4fc"), size: 8.5pt, weight: "bold")[UNIVERSITÉ MOULAY ISMAÏL — ÉCOLE NORMALE SUPÉRIEURE DE MEKNÈS]
     #v(3pt)
-    #text(fill: white, size: 17pt, weight: "bold")[Guide Complet de Révision : Algorithmique & Python]
+    #text(fill: white, size: 16.5pt, weight: "bold")[Guide Complet de Révision : Algorithmique & Python]
     #v(4pt)
-    #text(fill: rgb("#e0e7ff"), size: 10.5pt)[
+    #text(fill: rgb("#e0e7ff"), size: 9.8pt)[
       Master Pédagogie Innovante de l'Enseignement Primaire (M-PINEP) — Semestre 1 \
-      Synthèse claire pour débutants, Exemples corrigés, Annales 2024-2025 & Quiz d'entraînement
+      Cours reformulé pour débutants • Types d'erreurs • Annales 2024-2025 • Quiz & Fiche Mémo
     ]
   ],
 )
 
-#v(8pt)
+#v(5pt)
 
-#fiche("Objectif de ce document (orienté Examen)", [
-  Les diapositives du cours (100 slides) résument le programme mais manquent parfois d'explications progressives. Ce guide reformule *tout le programme de façon simple et structurée*, en ciblant exactement les *3 grands axes tombés à l'examen 2024-2025* :
-  1. *Trace d'exécution Python* : prévoir ce qu'affiche un programme (`if/else`, boucles `for`, `range`, listes, chaînes).
-  2. *Module NumPy* : créer des tableaux, redimensionner en matrice (`reshape`), filtrer par condition (`M % 5 == 0`).
-  3. *Graphiques Matplotlib & Résolution d'EDO (`SciPy odeint`)* : tracer des courbes et résoudre une équation différentielle $x' = f(x, t)$.
+#fiche("Pourquoi ce guide et comment l'utiliser ?", [
+  Les 100 diapositives du cours contiennent l'essentiel du programme mais manquent de progression pédagogique pour les débutants. Ce document de *10 pages* reformule tout de manière claire et cible exactement les *3 compétences évaluées à l'examen 2024-2025* :
+  1. *Tracer un programme Python à la main* : prévoir l'affichage exact (`if/else`, `for`, `range`, listes, chaînes) et repérer les erreurs.
+  2. *Manipuler NumPy* : créer un tableau 1D, le redimensionner en matrice (`reshape`) et filtrer par condition (`M % 5 == 0`).
+  3. *Tracer avec Matplotlib & résoudre une EDO avec SciPy (`odeint`)* : maîtriser le modèle en 5 étapes.
 ])
 
-#outline(title: "Sommaire", indent: 1.2em, depth: 2)
+#v(4pt)
+#outline(title: "Sommaire du Guide (10 Pages)", indent: 1.2em, depth: 1)
+#v(4pt)
 
-// ==================== CHAPITRE 1 ====================
+#fiche("Méthode de révision recommandée (en 4 étapes)", [
+  - *Étape 1 (Pages 2–7)* : Lire chaque fiche de cours, les sorties `print()` à droite et les *types d'erreurs Python*.
+  - *Étape 2 (Pages 8–9)* : Refaire sur feuille l'intégralité du *Sujet Type Examen 2024-2025* avant de lire le corrigé.
+  - *Étape 3 (Page 9)* : Passer le *Quiz Chrono (15 min)* pour vérifier vos réflexes sur les pièges classiques.
+  - *Étape 4 (Page 10)* : Vérifier vos réponses et relire la *Fiche Mémo Ultime* la veille de l'épreuve.
+])
+
+// ==================== PAGE 2 : BASES, VARIABLES & OPÉRATEURS ====================
+#pagebreak()
 = Les Bases Indispensables : Variables, Types & Opérateurs
 
-== Comprendre une variable simplement
-Une *variable* est une boîte étiquetée dans la mémoire de l'ordinateur qui stocke une valeur. En Python, on n'a pas besoin de déclarer le type à l'avance : Python le devine automatiquement.
+== Qu'est-ce qu'un algorithme et une variable ?
+Un *algorithme* est une suite finie et ordonnée d'instructions permettant de résoudre un problème à partir de données d'entrée pour obtenir un résultat en sortie. Un *programme* est la traduction de cet algorithme en langage Python.
+
+Une *variable* est une case mémoire portant un nom (identifiant) qui stocke une valeur. En Python, le type est déterminé automatiquement lors de l'affectation :
 
 #table(
   columns: (auto, auto, 1fr, auto),
   inset: 6pt,
   fill: (_, row) => if row == 0 { rgb("#e0e7ff") } else { white },
-  [*Type Python*], [*Nom*], [*Rôle*], [*Exemple*],
-  [`int`], [Entier], [Nombres sans virgule (positifs ou négatifs)], [`age = 24`],
-  [`float`], [Flottant], [Nombres à virgule (avec un point `.`)], [`note = 15.5`],
-  [`str`], [Chaîne (`string`)], [Texte entre guillemets `'...'` ou `"..."`], [`nom = "Sami"`],
-  [`bool`], [Booléen], [Valeur logique : uniquement `True` ou `False`], [`admis = True`],
+  [*Type*], [*Nom complet*], [*Utilisation*], [*Exemple*],
+  [`int`], [Entier], [Nombres entiers positifs ou négatifs], [`age = 24`],
+  [`float`], [Flottant], [Nombres décimaux (avec un point `.`)], [`moyenne = 14.75`],
+  [`str`], [Chaîne (`string`)], [Texte entouré de guillemets `'...'` ou `"..."`], [`nom = "Hassan"`],
+  [`bool`], [Booléen], [Valeur logique : uniquement `True` ou `False`], [`valide = True`],
 )
 
-== Affectation multiple et pièges fréquents
-En Python (et dans l'examen du prof !), on peut affecter plusieurs variables sur une seule ligne :
+== Affectation multiple, lecture (`input`) et affichage (`print`)
+En Python (et très souvent dans les sujets du Pr. Chadli), on peut affecter plusieurs variables sur une seule ligne :
 ```python
-a, b = 2, 4      # Équivalent à : a = 2 puis b = 4
-s, c = 'hello', 0
+a, b = 2, 4            # Équivaut à : a = 2 puis b = 4
+s, c = "hello", 0      # s vaut "hello", c vaut 0
+print(a, b, s)         # Affiche : 2 4 hello (séparés par un espace)
 ```
 
-#astuce("Pièges classiques d'examen sur les opérateurs", [
-  - `/` donne toujours un décimal (`7 / 2` donne `3.5`).
-  - `//` est la *division entière* (`7 // 2` donne `3`).
-  - `%` est le *modulo (reste de la division)* : très utilisé pour tester la divisibilité !
-    - `n % 2 == 0` signifie que `n` est *pair* (divisible par 2).
-    - `n % 4 == 0` signifie que `n` est *divisible par 4*.
-  - `=` sert à *affecter* une valeur (`a = 5`), tandis que `==` sert à *comparer* (`a == 5` renvoie `True` ou `False`).
-  - `input("...")` renvoie *toujours une chaîne `str`*. Pour lire un nombre, il faut convertir : `x = int(input("Nombre : "))` ou `float(input(...))`.
+== Opérateurs arithmétiques et comparaisons
+#table(
+  columns: (auto, 1fr, auto, auto),
+  inset: 6pt,
+  fill: (_, row) => if row == 0 { rgb("#e0e7ff") } else { white },
+  [*Opérateur*], [*Signification*], [*Exemple*], [*Résultat*],
+  [`+`, `-`, `*`], [Addition, soustraction, multiplication], [`3 * 4`], [`12`],
+  [`/`], [Division décimale (renvoie toujours un `float`)], [`7 / 2`], [`3.5`],
+  [`//`], [Division entière (quotient sans virgule)], [`7 // 2`], [`3`],
+  [`%`], [Modulo : *reste* de la division entière], [`17 % 5`], [`2`],
+  [`**`], [Puissance], [`2 ** 3`], [`8`],
+  [`==`, `!=`], [Égalité (`==`) et différence (`!=`)], [`5 == 5`], [`True`],
+)
+
+#astuce("Les 3 pièges classiques à l'examen", [
+  1. *`=` vs `==`* : `a = 5` *range* `5` dans `a` ; `a == 5` *teste* si `a` vaut `5`.
+  2. *`input()` renvoie toujours du texte (`str`)* : pour calculer avec un nombre saisi au clavier, il faut écrire `n = int(input("n = "))` ou `x = float(input("x = "))`.
+  3. *Test de divisibilité avec `%`* : `n % 2 == 0` teste si `n` est *pair* ; `n % 5 == 0` teste si `n` est *divisible par 5*.
 ])
 
-// ==================== CHAPITRE 2 ====================
-= Conditions (`if / else`) & Boucles (`for`, `range`)
+// ==================== PAGE 3 : CONDITIONS & BOUCLES ====================
+#pagebreak()
+= Conditions (if / elif / else) & Boucles (for, while)
 
-== Les conditions : `if`, `elif`, `else`
-Une condition exécute un bloc d'instructions *uniquement si* le test est vrai (`True`). *L'indentation (les 4 espaces à gauche)* est obligatoire en Python : c'est elle qui définit ce qui est *dans* le `if` et ce qui est *après* le `if`.
+== Les instructions conditionnelles
+Une condition permet d'exécuter un bloc d'instructions uniquement si un test est vrai. En Python, *l'indentation (4 espaces)* est obligatoire : tout ce qui est décalé à droite appartient au bloc ; dès qu'on revient à la marge, on est sorti du `if / else`.
 
 ```python
-note = 13
-if note >= 10:
-    print("Validé")       # Exécuté si note >= 10
+note = 12
+if note >= 16:
+    print("Très bien")
+elif note >= 10:
+    print("Validé")        # Exécuté car 12 >= 10
 else:
-    print("Rattrapage")   # Exécuté sinon
-print("Fin")              # Toujours exécuté (pas d'indentation)
+    print("Rattrapage")
+print("Fin du test")       # Toujours exécuté (hors indentation)
 ```
 
 == La boucle `for` et la fonction `range()`
-La boucle `for` permet de répéter une action un nombre connu de fois, ou de parcourir chaque élément d'une chaîne/liste.
+La boucle `for` répète un traitement soit un certain nombre de fois avec `range()`, soit pour chaque élément d'une chaîne ou d'une liste.
 
 #table(
   columns: (auto, 1fr, auto),
   inset: 6pt,
   fill: (_, row) => if row == 0 { rgb("#e0e7ff") } else { white },
-  [*Syntaxe*], [*Signification*], [*Valeurs produites*],
-  [`range(5)`], [De `0` jusqu'à `5 - 1` (la borne finale est *exclue*)], [`0, 1, 2, 3, 4`],
-  [`range(2, 8)`], [De `2` inclus jusqu'à `8` *exclu*], [`2, 3, 4, 5, 6, 7`],
-  [`range(2, 8, 2)`], [De `2` inclus jusqu'à `8` *exclu*, par pas de `2`], [`2, 4, 6`],
-  [`for c in "chat":`], [Parcourt chaque lettre de la chaîne], [`'c'`, `'h'`, `'a'`, `'t'`],
+  [*Syntaxe*], [*Règle à retenir*], [*Valeurs générées*],
+  [`range(5)`], [Commence à `0`, s'arrête à `5 - 1` (*borne finale exclue*)], [`0, 1, 2, 3, 4`],
+  [`range(2, 6)`], [De `2` inclus à `6` *exclu*], [`2, 3, 4, 5`],
+  [`range(2, 8, 2)`], [De `2` inclus à `8` *exclu*, par pas de `2`], [`2, 4, 6`],
+  [`for v in "hi":`], [Parcourt chaque caractère de la chaîne], [`'h'` puis `'i'`],
 )
 
-#corrige("Exemple corrigé : tracer un programme pas à pas", [
-  Que va afficher le code suivant ?
+== La boucle `while` (Tant que)
+On utilise `while` quand on ne connaît pas d'avance le nombre de répétitions : la boucle continue *tant que* la condition reste vraie.
+```python
+i = 1
+while i <= 3:
+    print(i)
+    i = i + 1              # Indispensable pour éviter une boucle infinie !
+```
+
+#corrige("Méthode infaillible pour tracer une boucle à l'examen", [
+  *Exercice :* Que va afficher ce code ?
   ```python
-  s, c = "bonjour", 0
-  for lettre in s:
-      if lettre in "aeiouy":
+  s, c = "master", 0
+  for var in s:
+      if var in "aeiou":
           c = c + 1
   print(c)
   ```
-  *Méthode de résolution :* On suit `lettre` et `c` étape par étape. Les voyelles dans `"bonjour"` sont `'o'`, `'o'`, `'u'` → `c` augmente 3 fois. \
-  *Affichage final :* `3` (car `print(c)` est en dehors de la boucle, un seul affichage à la fin).
+  *Tableau de trace :*
+  - `var = 'm'` (pas voyelle) → `c = 0` | `var = 'a'` (voyelle) → `c = 1` | `var = 's'` → `c = 1`
+  - `var = 't'` → `c = 1` | `var = 'e'` (voyelle) → `c = 2` | `var = 'r'` → `c = 2`
+  *Affichage final :* `2` (affiché une seule fois car `print(c)` est hors de la boucle).
 ])
 
-// ==================== CHAPITRE 3 ====================
+// ==================== PAGE 4 : LISTES, DICTIONNAIRES & FONCTIONS ====================
+#pagebreak()
 = Listes, Dictionnaires & Fonctions
 
-== Manipuler les listes (`list`)
-Une liste stocke plusieurs valeurs ordonnées entre crochets `[...]`. *Attention : le premier indice est toujours `0` !*
+== Les listes (`list`) : indices, découpage et parcours
+Une liste regroupe plusieurs valeurs ordonnées entre crochets `[...]`. *Le premier élément porte toujours l'indice `0`.*
 
 ```python
 L = ["laptop", "ipad", "iphone", "tablette"]
-print(len(L))     # 4 (nombre d'éléments)
-print(L[0])       # "laptop" (1er élément)
-print(L[-1])      # "tablette" (dernier élément)
-print(L[1:3])     # ["ipad", "iphone"] (indice 1 inclus à 3 exclu)
+print(len(L))      # 4 (longueur de la liste)
+print(L[0])        # "laptop" (1er élément)
+print(L[-1])       # "tablette" (dernier élément)
+print(L[1:3])      # ["ipad", "iphone"] (indice 1 inclus à 3 exclu)
+L.append("pc")     # Ajoute "pc" à la fin de la liste
 ```
 
-Opérations très fréquentes à l'examen sur une liste de nombres `L = [1, 2, 3, 4]` :
+*Modèle classique à connaître (somme ou comptage dans une liste) :*
 ```python
+notes = [12, 14, 9, 15]
 S = 0
-for x in L:
-    S = S + x     # Additionne tous les éléments : 0+1+2+3+4 = 10
-print(S)          # Affiche 10
+for x in notes:
+    S = S + x
+print("Somme =", S, "Moyenne =", S / len(notes))   # Somme = 50 Moyenne = 12.5
 ```
 
-== Définir une fonction (`def`)
-Une fonction regroupe un calcul réutilisable. `return` renvoie le résultat (indispensable pour `odeint` !).
+== Les dictionnaires (`dict`) en bref
+Un dictionnaire associe des *clés* à des *valeurs* entre accolades `{...}` :
 ```python
-def carre(x):
-    return x * x
-
-y = carre(5)      # y vaut 25
+etudiant = {"nom": "Alami", "note": 15}
+print(etudiant["nom"])     # Affiche "Alami"
+etudiant["note"] = 16      # Modifie la valeur associée à "note"
 ```
 
-// ==================== CHAPITRE 4 ====================
-= Module NumPy : Tableaux & Matrices
+== Définir et appeler une fonction (`def` et `return`)
+Une fonction isole un calcul réutilisable. Le mot-clé `return` renvoie le résultat au programme appelant (contrairement à `print`, qui ne fait qu'afficher à l'écran).
 
-`NumPy` est la bibliothèque utilisée pour le calcul numérique (vecteurs et matrices). On l'importe toujours ainsi :
+```python
+def aire_rectangle(longueur, largeur):
+    return longueur * largeur
+
+resultat = aire_rectangle(5, 3)   # resultat reçoit 15
+print(resultat)
+```
+
+#corrige("Exemple corrigé : fonction + condition sur une liste", [
+  Écrire une fonction `compter_admis(L)` qui renvoie le nombre de notes `>= 10` dans une liste `L`.
+  #code_sortie(
+    ```python
+    def compter_admis(L):
+        compteur = 0
+        for note in L:
+            if note >= 10:
+                compteur = compteur + 1
+        return compteur
+
+    print(compter_admis([8, 12, 15, 9, 10]))
+    ```,
+    [3],
+  )
+])
+
+// ==================== PAGE 5 : MODULE NUMPY ====================
+#pagebreak()
+= Module NumPy : Tableaux, Matrices & Filtrage
+
+`NumPy` est la bibliothèque standard en Python pour manipuler des vecteurs (1D) et des matrices (2D). On l'importe systématiquement sous l'alias `np` :
 ```python
 import numpy as np
 ```
 
 == Créer un tableau 1D et le transformer en matrice 2D
-- `T = np.array([10, 14, 18, 22, 26, 30])` : crée un tableau à 1 dimension (6 éléments).
-- Astuce rapide pour une suite régulière : `T = np.arange(10, 31, 4)` donne exactement `[10, 14, 18, 22, 26, 30]`.
-- `M = T.reshape(2, 3)` : transforme le vecteur de 6 éléments en *matrice de 2 lignes et 3 colonnes* :
+- `T = np.array([10, 14, 18, 22, 26, 30])` crée un tableau 1D de 6 éléments.
+- `T = np.arange(10, 31, 4)` génère le même tableau automatiquement (début `10`, fin `31` exclue, pas `4`).
+- `M = T.reshape(2, 3)` réorganise les 6 éléments en *2 lignes et 3 colonnes* :
   $ M = mat(10, 14, 18; 22, 26, 30) $
 
-== Filtrage conditionnel & fonctions utiles
-Pour extraire uniquement les éléments qui vérifient une condition (ex. *divisibles par 5*), on utilise un masque booléen :
-```python
-div5 = M[M % 5 == 0]
-print(div5)       # Affiche : [10 30]
-```
-
+== Indexation, filtrage conditionnel et fonctions statistiques
 #table(
   columns: (auto, 1fr),
   inset: 6pt,
   fill: (_, row) => if row == 0 { rgb("#e0e7ff") } else { white },
-  [*Instruction NumPy*], [*Ce qu'elle fait*],
-  [`np.linspace(0, 10, 5)`], [Crée 5 valeurs régulièrement espacées entre `0` et `10` inclus.],
-  [`np.zeros((2, 3))`], [Crée une matrice $2 times 3$ remplie de `0`.],
-  [`np.ones((2, 3))`], [Crée une matrice $2 times 3$ remplie de `1`.],
-  [`M.shape`], [Renvoie les dimensions de `M`, ici `(2, 3)`.],
-  [`np.sum(M)` / `np.mean(M)`], [Calcule la somme / la moyenne de tous les éléments de `M`.],
-  [`np.max(M)` / `np.min(M)`], [Renvoie le maximum / le minimum de `M`.],
-  [`M[0, 1]`], [Élément ligne `0`, colonne `1` (ici `14`).],
+  [*Instruction NumPy*], [*Rôle et résultat sur la matrice `M` ci-dessus*],
+  [`M.shape`], [Renvoie les dimensions `(lignes, colonnes)` → `(2, 3)`],
+  [`M[0, 2]`], [Élément ligne `0`, colonne `2` → `18`],
+  [`M[1, :]`], [Toute la ligne `1` → `[22 26 30]`],
+  [`M[:, 0]`], [Toute la colonne `0` → `[10 22]`],
+  [`M[M % 5 == 0]`], [Filtre uniquement les éléments divisibles par `5` → `[10 30]`],
+  [`M * 2`], [Multiplie *chaque* élément par `2` (calcul vectoriel sans boucle)],
+  [`np.sum(M)` / `np.mean(M)`], [Somme (`120`) / Moyenne (`20.0`) de tous les éléments],
+  [`np.max(M)` / `np.min(M)`], [Maximum (`30`) / Minimum (`10`)],
+  [`np.linspace(0, 1, 5)`], [5 valeurs régulièrement espacées de `0` à `1` inclus],
+  [`np.zeros((2, 3))`], [Matrice $2 times 3$ remplie de `0.0`],
 )
 
-// ==================== CHAPITRE 5 ====================
-= Graphiques `Matplotlib` & Équations Différentielles (`odeint`)
+#corrige("Exemple corrigé NumPy complet", [
+  Créer une matrice $3 times 3$ contenant les entiers de `1` à `9`, puis afficher les éléments pairs et la somme par colonne :
+  #code_sortie(
+    ```python
+    import numpy as np
+    A = np.arange(1, 10).reshape(3, 3)
+    print(A)
+    print("Pairs :", A[A % 2 == 0])
+    print("Somme col :", np.sum(A, axis=0))
+    ```,
+    [
+      [[1 2 3] \
+      \ [4 5 6] \
+      \ [7 8 9]] \
+      Pairs : [2 4 6 8] \
+      Somme col : [12 15 18]
+    ],
+  )
+])
 
-== Les 3 graphiques à connaître (`matplotlib.pyplot as plt`)
+// ==================== PAGE 6 : MATPLOTLIB & SCIPY ODEINT ====================
+#pagebreak()
+= Graphiques Matplotlib & Équations Différentielles (odeint)
+
+== Tracer des graphiques avec `matplotlib.pyplot`
+On importe le module de tracé sous l'alias `plt`. Voici les 3 types de graphiques vus en cours :
+
 ```python
 import matplotlib.pyplot as plt
 
-plt.plot(x, y, label="courbe", color="green", linestyle="dashed", marker="o")
-plt.bar(jours, presents, color="orange")      # Diagramme en bâtons
-plt.scatter(maths, physique, color="blue")    # Nuage de points
+# 1. Courbe continue (ex. deux courbes comparées)
+plt.plot(x, y1, label="courbe 1", color="green", marker="o")
+plt.plot(x, y2, label="courbe 2", color="red", linestyle="dashed")
+
+# 2. Diagramme en bâtons / 3. Nuage de points
+# plt.bar(jours, presents, color="orange")
+# plt.scatter(maths, physique, color="blue", marker="*")
+
 plt.xlabel("Axe X")
 plt.ylabel("Axe Y")
-plt.title("Mon titre")
-plt.legend()       # Affiche les étiquettes (label)
-plt.show()         # Affiche la fenêtre graphique
+plt.title("Titre du graphique")
+plt.legend()       # Indispensable pour afficher les labels
+plt.show()         # Affiche le graphique à l'écran
 ```
 
 == Résoudre une équation différentielle avec `scipy.integrate.odeint`
-Pour résoudre numériquement une équation différentielle du 1er ordre $x'(t) = f(x, t)$ avec condition initiale $x(t_0) = x_0$, le code suit toujours *exactement 5 étapes* :
+Pour résoudre numériquement une équation différentielle du 1er ordre $x'(t) = f(x, t)$ avec condition initiale $x(t_0) = x_0$, le programme suit toujours *exactement la même structure en 5 étapes* :
 
 ```python
 import numpy as np
 from scipy.integrate import odeint
 import matplotlib.pyplot as plt
 
-# 1. Définir la dérivée x' = f(x, t)
+# Étape 1 : Définir la fonction dérivée x' = f(x, t)
 def deriv(x, t):
-    return x * t          # Ici x' = x * t
+    return x * t              # Exemple de l'examen : x' = x * t
 
-# 2. Définir l'intervalle de temps t
+# Étape 2 : Créer le vecteur temps t avec linspace(t0, tmax, npoints)
 t = np.linspace(0, 1.1, 1000)
 
-# 3. Condition initiale x(t=0) = 1
+# Étape 3 : Fixer la condition initiale x(t=0) = 1
 x0 = 1
 
-# 4. Résoudre avec odeint(fonction, condition_initiale, temps)
+# Étape 4 : Calculer la solution numérique
 x = odeint(deriv, x0, t)
 
-# 5. Tracer la solution x(t)
+# Étape 5 : Tracer la solution x(t)
 plt.plot(t, x)
 plt.show()
 ```
 
-#astuce("Attention à l'ordre des paramètres dans deriv(x, t) !", [
-  Dans `odeint`, la fonction dérivée prend *toujours `x` (la fonction inconnue) en premier*, puis *`t` (le temps) en second* : `def deriv(x, t):`. Inverser les deux est une erreur classique !
+#astuce("Règle d'or pour l'examen sur odeint", [
+  1. Dans `def deriv(x, t):`, *`x` est toujours en 1ère position et `t` en 2ème position*.
+  2. Dans `odeint(deriv, x0, t)`, l'ordre est toujours : *(fonction, condition initiale, vecteur temps)*.
 ])
 
-// ==================== CHAPITRE 6 ====================
-= Sujet Type Examen 2024-2025 — Énoncé & Correction Détaillée
+// ==================== PAGE 7 : TYPES D'ERREURS EN PYTHON ====================
+#pagebreak()
+= Les Types d'Erreurs en Python (avec Exemples Corrigés)
 
-== Partie I — Exercice 1 : Prévoir l'affichage des blocs Python
+Savoir identifier une erreur Python permet de *déboguer rapidement en TP* et d'*éviter les fautes de syntaxe sur copie à l'examen*.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  inset: 5pt,
+  fill: (_, row) => if row == 0 { rgb("#e0e7ff") } else { white },
+  [*Type d'erreur*], [*Cause & Exemple 1 (Fautif → Corrigé)*], [*Exemple 2 (Fautif → Corrigé)*],
+  [`SyntaxError` \ _(Syntaxe)_], [
+    Oubli de `:` après `if`, `for`, `def` ou parenthèse non fermée. \
+    `if x > 5` → `if x > 5:`
+  ], [
+    Symbole `=` au lieu de `==` dans une condition, ou guillemet manquant. \
+    `print("Bonjour)` → `print("Bonjour")`
+  ],
+  [`IndentationError` \ _(Indentation)_], [
+    Oubli des 4 espaces après `if`, `for`, `else`, `def`. \
+    `for i in range(3):` \ `print(i)` → `    print(i)`
+  ], [
+    Espace en trop au début d'une ligne normale hors bloc. \
+    `  a = 5` → `a = 5`
+  ],
+  [`NameError` \ _(Nom inconnu)_], [
+    Variable utilisée avant d'être créée (ou faute de majuscule). \
+    `print(Age)` si `age = 20` → `print(age)`
+  ], [
+    Oubli d'importer un module (`np`, `plt`) avant de l'utiliser. \
+    `np.array([1, 2])` → ajouter `import numpy as np`
+  ],
+  [`TypeError` \ _(Type incompatible)_], [
+    Mélange texte (`str`) et nombre (`int`) avec `+`. \
+    `"Note : " + 15` → `"Note : " + str(15)`
+  ], [
+    Utiliser `input()` (qui renvoie `str`) dans un calcul sans `int()`. \
+    `x = input(); x + 1` → `x = int(input()); x + 1`
+  ],
+  [`ValueError` \ _(Valeur invalide)_], [
+    Convertir un texte non numérique en entier avec `int()`. \
+    `int("bonjour")` → `int("12")`
+  ], [
+    `reshape()` avec un nombre d'éléments incompatible. \
+    `np.arange(6).reshape(2, 4)` → `.reshape(2, 3)`
+  ],
+  [`IndexError` \ _(Indice hors limite)_], [
+    Accéder à un indice inexistant dans une liste `L`. \
+    `L = [10, 20]; L[2]` → `L[1]` (indices `0` et `1`)
+  ], [
+    Même erreur sur une chaîne de caractères `s`. \
+    `s = "abc"; s[3]` → `s[2]` (dernier = `'c'`)
+  ],
+  [`KeyError` \ _(Clé absente)_], [
+    Chercher une clé inexistante dans un dictionnaire `dict`. \
+    `d = {"a": 1}; d["b"]` → `d.get("b")` ou `d["a"]`
+  ], [
+    Erreur de majuscule/minuscule sur une clé. \
+    `d["Nom"]` alors que la clé est `"nom"` → `d["nom"]`
+  ],
+  [`ZeroDivisionError` \ _(Division par 0)_], [
+    Diviser un nombre par `0` (avec `/`, `//` ou `%`). \
+    `10 / 0` → vérifier `if d != 0:` avant de diviser
+  ], [
+    Calculer la moyenne d'une liste vide `L = []`. \
+    `sum(L) / len(L)` → vérifier `if len(L) > 0:`
+  ],
+)
+
+#astuce("Conseil pratique pour le jour de l'examen", [
+  Sur copie, vérifiez systématiquement : *1)* les deux-points `:` à la fin des `if / else / for / def`, *2)* l'*indentation* claire de vos blocs, et *3)* les *indices de listes* qui commencent toujours à `0`.
+])
+
+// ==================== PAGE 8 : EXAMEN 2024-2025 (EXERCICE 1) ====================
+#pagebreak()
+= Sujet Type Examen 2024-2025 : Exercice 1 (Corrigé)
+
+*Énoncé :* Quels affichages produiront les 8 blocs d'instructions suivants ?
 
 #table(
   columns: (1fr, 1fr),
-  inset: 8pt,
+  inset: 7pt,
   [*Bloc 1* \ ```python
   a = 2
   b = 4
@@ -387,12 +580,12 @@ plt.show()
           c = c + 1
   print(c)
   ```],
-  [*Bloc 7 (Listes)* \ ```python
+  [*Bloc 7* \ ```python
   L = ["laptop", "ipad", "iphone", "tablette"]
   n = len(L)
   print(n, L[1])
   ```],
-  [*Bloc 8 (Somme)* \ ```python
+  [*Bloc 8* \ ```python
   L = [1, 2, 3, 4]
   S = 0
   for x in L:
@@ -401,44 +594,47 @@ plt.show()
   ```],
 )
 
-#corrige("Correction complète de l'Exercice 1", [
-  1. *Bloc 1 :* `b = 4`, donc `b > 10` est *Faux*. On saute le `if`. `c = 2 + 4 = 6`. → *`2 4 6`*
-  2. *Bloc 2 :* `b > 10` est *Faux*, donc on passe dans le `else` : `a = b` donc `a = 4`. Puis `c = 4 + 4 = 8`. → *`4 4 8`*
-  3. *Bloc 3 :* `range(5)` génère `0, 1, 2, 3, 4` (un nombre par ligne) → *`0` / `1` / `2` / `3` / `4`*
-  4. *Bloc 4 :* `range(2, 8, 2)` commence à `2`, avance de `2`, s'arrête avant `8` → *`2` / `4` / `6`*
-  5. *Bloc 5 :* Parmi `0..9`, les multiples de `4` (`n % 4 == 0`) sont `0, 4, 8` → *`0` / `4` / `8`*
-  6. *Bloc 6 :* Dans `'hello'`, les voyelles présentes dans `"aeiou"` sont `'e'` et `'o'` (2 voyelles) → *`2`*
-  7. *Bloc 7 :* `len(L)` vaut `4` et `L[1]` est le 2ème élément `"ipad"` → *`4 ipad`*
-  8. *Bloc 8 :* `S = 1 + 2 + 3 + 4 = 10` → *`10`*
+#corrige("Correction détaillée ligne par ligne (Exercice 1)", [
+  1. *Bloc 1 :* `b = 4`, donc `b > 10` est *Faux*. On ignore le bloc `if`. `c = 2 + 4 = 6`. → *`2 4 6`*
+  2. *Bloc 2 :* `b > 10` est *Faux*, donc on exécute `else` : `a = b = 4`. Puis `c = 4 + 4 = 8`. → *`4 4 8`*
+  3. *Bloc 3 :* `range(5)` génère `0, 1, 2, 3, 4` → affiche *`0`*, *`1`*, *`2`*, *`3`*, *`4`* (un par ligne).
+  4. *Bloc 4 :* `range(2, 8, 2)` part de `2`, pas de `2`, s'arrête avant `8` → affiche *`2`*, *`4`*, *`6`*.
+  5. *Bloc 5 :* Multiples de `4` (`n % 4 == 0`) entre `0` et `9` → affiche *`0`*, *`4`*, *`8`*.
+  6. *Bloc 6 :* Voyelles de `'hello'` dans `"aeiou"` : `'e'` et `'o'` (2 fois) → affiche *`2`*.
+  7. *Bloc 7 :* `len(L)` vaut `4` et `L[1]` est `"ipad"` → affiche *`4 ipad`*.
+  8. *Bloc 8 :* `S = 1 + 2 + 3 + 4 = 10` → affiche *`10`*.
 ])
 
-== Exercice 2 : Module NumPy (Sujet 2024-2025)
-*Énoncé :* À l'aide de fonctions `numpy`, écrire un programme pour :
-1. Créer le tableau unidimensionnel `T = [10, 14, 18, 22, 26, 30]`.
-2. Transformer ce tableau en une matrice $M = mat(10, 14, 18; 22, 26, 30)$.
-3. Afficher uniquement les éléments de la matrice qui sont *divisibles par 5*.
+// ==================== PAGE 9 : EXAMEN 2024-2025 (EXERCICES 2 & 3) + QUIZ ====================
+#pagebreak()
+= Sujet 2024-2025 (NumPy & SciPy) & Quiz d'Entraînement
 
-#corrige("Correction de l'Exercice NumPy", [
-  ```python
-  import numpy as np
+== Exercice 2 : Module NumPy (Sujet officiel 2024-2025)
+*Énoncé :* Créer `T = [10, 14, 18, 22, 26, 30]`, le transformer en matrice $M = mat(10, 14, 18; 22, 26, 30)$, puis afficher uniquement les éléments *divisibles par 5*.
 
-  # 1. Créer le tableau 1D (ou np.arange(10, 31, 4))
-  T = np.array([10, 14, 18, 22, 26, 30])
-
-  # 2. Transformer en matrice 2 lignes x 3 colonnes
-  M = T.reshape(2, 3)
-  print("Matrice M :\n", M)
-
-  # 3. Afficher uniquement les éléments divisibles par 5
-  print("Divisibles par 5 :", M[M % 5 == 0])   # Affiche [10 30]
-  ```
+#corrige("Correction complète de l'Exercice NumPy", [
+  #code_sortie(
+    ```python
+    import numpy as np
+    T = np.array([10, 14, 18, 22, 26, 30])
+    M = T.reshape(2, 3)
+    print("Matrice M :\n", M)
+    div5 = M[M % 5 == 0]
+    print("Divisibles par 5 :", div5)
+    ```,
+    [
+      Matrice M : \
+      [[10 14 18] \
+      \ [22 26 30]] \
+      Divisibles par 5 : [10 30]
+    ],
+  )
 ])
 
-== Exercice 3 : Entraînement supplémentaire `odeint` (type Examen)
-*Énoncé d'entraînement :* En utilisant `odeint` de `scipy.integrate`, écrire un programme Python qui résout l'équation différentielle suivante sur $[0, 5]$ avec 200 points, et trace la courbe :
-$ x'(t) = -2 x(t) + t quad "avec" quad x(0) = 5 $
+== Exercice 3 : Équation différentielle avec `odeint` (Entraînement)
+*Énoncé :* Résoudre $x'(t) = -2x(t) + t$ avec $x(0) = 5$ sur $[0, 5]$ (500 points) et tracer la courbe.
 
-#corrige("Correction de l'exercice d'entraînement odeint", [
+#corrige("Correction complète de l'Exercice odeint", [
   ```python
   import numpy as np
   from scipy.integrate import odeint
@@ -447,77 +643,82 @@ $ x'(t) = -2 x(t) + t quad "avec" quad x(0) = 5 $
   def deriv(x, t):
       return -2 * x + t
 
-  t = np.linspace(0, 5, 200)
-  x0 = 5
-  x = odeint(deriv, x0, t)
-
-  plt.plot(t, x, label="x(t)")
-  plt.xlabel("Temps t")
-  plt.ylabel("x(t)")
-  plt.title("Résolution de x' = -2x + t")
-  plt.legend()
-  plt.show()
+  t = np.linspace(0, 5, 500)
+  x = odeint(deriv, 5, t)
+  plt.plot(t, x); plt.xlabel("t"); plt.ylabel("x(t)"); plt.show()
   ```
 ])
 
-// ==================== CHAPITRE 7 ====================
+== Quiz d'Entraînement Chrono (15 min — Corrigé en Page 10)
+1. *`print(17 // 5, 17 % 5)` ?* #h(0.8em) a) `3.4 2` #h(0.8em) b) `3 2` #h(0.8em) c) `3 3` #h(0.8em) d) `2 3`
+2. *`list(range(1, 10, 3))` ?* #h(0.8em) a) `[1, 4, 7, 10]` #h(0.8em) b) `[1, 3, 6, 9]` #h(0.8em) c) `[1, 4, 7]` #h(0.8em) d) `[0, 3, 6, 9]`
+3. *Type de `x` après `x = input("Âge : ")` (saisie `25`) ?* #h(0.8em) a) `int` #h(0.8em) b) `float` #h(0.8em) c) `str` #h(0.8em) d) `bool`
+4. *`L = [10, 20, 30, 40, 50]`. Que vaut `L[1:4]` ?* #h(0.8em) a) `[10, 20, 30, 40]` #h(0.8em) b) `[20, 30, 40]` #h(0.8em) c) `[20, 30, 40, 50]`
+5. *Quelle erreur produit `int("abc")` ?* #h(0.8em) a) `TypeError` #h(0.8em) b) `ValueError` #h(0.8em) c) `NameError` #h(0.8em) d) `SyntaxError`
+6. *Transformer `A` (12 éléments) en matrice $3 times 4$ :* #h(0.8em) a) `A.reshape(4, 3)` #h(0.8em) b) `A.resize(3, 4)` #h(0.8em) c) `A.reshape(3, 4)`
+7. *Dans `M = np.array([[1, 2], [3, 4]])`, `M[1, 0]` vaut :* #h(0.8em) a) `1` #h(0.8em) b) `2` #h(0.8em) c) `3` #h(0.8em) d) `4`
+8. *Extraire les éléments de `M` strictement $> 10$ :* #h(0.8em) a) `M[M > 10]` #h(0.8em) b) `M.filter(> 10)` #h(0.8em) c) `M(M > 10)`
+9. *Tracer un diagramme en bâtons (barres) :* #h(0.8em) a) `plt.plot()` #h(0.8em) b) `plt.scatter()` #h(0.8em) c) `plt.bar()`
+10. *Ordre des arguments dans `def deriv(...)` pour `odeint` :* #h(0.8em) a) `(t, x)` #h(0.8em) b) `(x, t)` #h(0.8em) c) `(x0, t)`
+
+- *Mini-Exo 1 :* Afficher tous les nombres pairs de `2` à `20` inclus avec `for`.
+- *Mini-Exo 2 :* Compter combien de notes sont `>= 10` dans `notes = [12, 8, 15, 9, 17]`.
+- *Mini-Exo 3 :* Créer `V` (entiers de `1` à `9`) avec NumPy, le mettre en $3 times 3$, afficher somme et moyenne.
+
+// ==================== PAGE 10 : CORRIGÉ DU QUIZ & FICHE MÉMO ====================
 #pagebreak()
-= Quiz d'Entraînement Chrono (Auto-évaluation)
+= Corrigé du Quiz & Fiche Mémo Ultime
 
-Testez-vous *sans regarder le corrigé* (objectif : moins de 15 minutes).
+#corrige("Corrigé du Quiz Chrono (Page 9)", [
+  *Réponses QCM (1 pt chacun) :* \
+  1. *b* (`3 2`) #h(1em) | #h(1em) 2. *c* (`[1, 4, 7]`) #h(1em) | #h(1em) 3. *c* (`str`) #h(1em) | #h(1em) 4. *b* (`[20, 30, 40]`) #h(1em) | #h(1em) 5. *b* (`ValueError`) \
+  6. *c* (`A.reshape(3, 4)`) #h(1em) | #h(1em) 7. *c* (`3`) #h(1em) | #h(1em) 8. *a* (`M[M > 10]`) #h(1em) | #h(1em) 9. *c* (`plt.bar()`) #h(1em) | #h(1em) 10. *b* (`(x, t)`)
 
-== Questions à Choix Multiple (QCM)
-1. *Que renvoie `print(17 // 5, 17 % 5)` ?* \
-   a) `3.4 2` #h(1.5em) b) `3 2` #h(1.5em) c) `3 3` #h(1.5em) d) `2 3`
-2. *Quelle suite produit `list(range(1, 10, 3))` ?* \
-   a) `[1, 4, 7, 10]` #h(1.5em) b) `[1, 3, 6, 9]` #h(1.5em) c) `[1, 4, 7]` #h(1.5em) d) `[0, 3, 6, 9]`
-3. *Quel est le type de `x` après `x = input("Entrez votre âge : ")` si l'utilisateur tape `25` ?* \
-   a) `int` #h(1.5em) b) `float` #h(1.5em) c) `str` #h(1.5em) d) `bool`
-4. *Soit `L = [10, 20, 30, 40, 50]`. Que vaut `L[1:4]` ?* \
-   a) `[10, 20, 30, 40]` #h(1.5em) b) `[20, 30, 40]` #h(1.5em) c) `[20, 30, 40, 50]` #h(1.5em) d) `[10, 20, 30]`
-5. *Que faut-il importer pour utiliser `array()` et `linspace()` ?* \
-   a) `import matplotlib.pyplot as plt` #h(1.5em) b) `import numpy as np` #h(1.5em) c) `import scipy` #h(1.5em) d) `import math`
-6. *Comment transformer un tableau `A` de 12 éléments en matrice de 3 lignes et 4 colonnes ?* \
-   a) `A.reshape(4, 3)` #h(1.5em) b) `A.resize(3, 4)` #h(1.5em) c) `A.reshape(3, 4)` #h(1.5em) d) `np.matrix(A, 3)`
-7. *Dans `M = np.array([[1, 2], [3, 4]])`, que donne `M[1, 0]` ?* \
-   a) `1` #h(1.5em) b) `2` #h(1.5em) c) `3` #h(1.5em) d) `4`
-8. *Quelle instruction affiche les éléments de `M` strictement supérieurs à `10` ?* \
-   a) `M[M > 10]` #h(1.5em) b) `M.filter(> 10)` #h(1.5em) c) `M(M > 10)` #h(1.5em) d) `if M > 10`
-9. *Pour tracer un diagramme en bâtons (barres) avec Matplotlib, on utilise :* \
-   a) `plt.plot()` #h(1.5em) b) `plt.scatter()` #h(1.5em) c) `plt.bar()` #h(1.5em) d) `plt.hist()`
-10. *Dans `def deriv(x, t):` pour `odeint(deriv, x0, t)`, quel est l'ordre correct des arguments ?* \
-    a) `(t, x)` #h(1.5em) b) `(x, t)` #h(1.5em) c) `(x0, t)` #h(1.5em) d) Peu importe
-
-== Mini-Exercices d'entraînement
-- *Mini-Exo A :* Écrire une boucle `for` qui affiche tous les nombres pairs entre `1` et `20` inclus.
-- *Mini-Exo B :* Soit `notes = [12, 8, 15, 9, 17]`. Écrire un petit script Python qui compte combien de notes sont `>= 10`.
-- *Mini-Exo C :* Créer avec NumPy un tableau `V` contenant les nombres de `1` à `9`, le transformer en matrice $3 times 3$, puis afficher sa somme totale et sa moyenne.
-
-#v(12pt)
-#corrige("Corrigé du Quiz & des Mini-Exercices", [
-  *Réponses QCM :*
-  1. *b* (`3 2`) | 2. *c* (`[1, 4, 7]`, car `10` est exclu) | 3. *c* (`str`) | 4. *b* (`[20, 30, 40]`) | 5. *b* (`import numpy as np`) | 6. *c* (`A.reshape(3, 4)`) | 7. *c* (`3` : ligne 1, colonne 0) | 8. *a* (`M[M > 10]`) | 9. *c* (`plt.bar()`) | 10. *b* (`(x, t)`).
-
-  *Solutions Mini-Exercices :*
-  - *Mini-Exo A :*
-    ```python
-    for i in range(2, 21, 2):
-        print(i)
-    ```
-  - *Mini-Exo B :*
-    ```python
-    notes = [12, 8, 15, 9, 17]
-    nb = 0
-    for n in notes:
-        if n >= 10:
-            nb = nb + 1
-    print("Admis :", nb)   # Affiche 3
-    ```
-  - *Mini-Exo C :*
-    ```python
-    import numpy as np
-    V = np.arange(1, 10)
-    M = V.reshape(3, 3)
-    print("Somme :", np.sum(M), "Moyenne :", np.mean(M))
-    ```
+  *Solutions des Mini-Exercices :*
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 8pt,
+    [
+      *Mini-Exo 1 :*
+      ```python
+      for i in range(2, 21, 2):
+          print(i)
+      ```
+      *Mini-Exo 3 :*
+      ```python
+      import numpy as np
+      V = np.arange(1, 10)
+      M = V.reshape(3, 3)
+      print(np.sum(M), np.mean(M))
+      ```
+    ],
+    [
+      *Mini-Exo 2 :*
+      ```python
+      notes = [12, 8, 15, 9, 17]
+      nb = 0
+      for n in notes:
+          if n >= 10:
+              nb = nb + 1
+      print("Admis :", nb)   # 3
+      ```
+    ],
+  )
 ])
+
+#v(6pt)
+== Fiche Mémo Ultime (À relire 10 min avant l'examen)
+
+#table(
+  columns: (auto, 1fr),
+  inset: 6pt,
+  fill: (_, row) => if row == 0 { rgb("#e0e7ff") } else { white },
+  [*Thème*], [*Syntaxes essentielles à retenir par cœur*],
+  [*Variables & Entrées*], [`a, b = 2, 4` • `n = int(input("n="))` • `7 // 2 == 3` • `7 % 2 == 1`],
+  [*Conditions*], [`if cond:` ... `elif cond2:` ... `else:` (toujours `:` et 4 espaces d'indentation)],
+  [*Boucles*], [`for i in range(n):` (`0` à `n-1`) • `range(a, b, pas)` (`b` exclu) • `for c in s:`],
+  [*Listes & Fonctions*], [`len(L)` • `L[0]` (1er) • `L[-1]` (dernier) • `L[a:b]` • `def f(x): return ...`],
+  [*NumPy*], [`import numpy as np` • `np.array([...])` • `np.arange(a, b, pas)` • `.reshape(l, c)` • `M[M % 5 == 0]`],
+  [*Matplotlib*], [`import matplotlib.pyplot as plt` • `plt.plot(x, y)` • `plt.bar()` • `plt.scatter()` • `plt.legend()` • `plt.show()`],
+  [*SciPy odeint*], [`from scipy.integrate import odeint` • `def deriv(x, t): return ...` • `t = np.linspace(t0, tmax, N)` • `x = odeint(deriv, x0, t)`],
+)
