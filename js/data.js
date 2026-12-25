@@ -203,6 +203,22 @@ const defaultMasterData = {
           url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Exercice_Anglais_Simple_Present_vs_Present_Progressive.docx",
           size: "19 Ko (DOCX)",
           date: "2026-12-09"
+        },
+        {
+          id: "res-1-6",
+          title: "Module Anglais (S1) : Parental Involvement in Primary Education (Cours + Exercices)",
+          type: "pdf",
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Cours_TD_Anglais_Parental_Involvement_Primary_Education.pdf",
+          size: "454 Ko",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-1-7",
+          title: "Module Anglais (S1) : Classroom Management Techniques in Primary French Classes",
+          type: "pdf",
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Cours_TD_Anglais_Classroom_Management_Primary_French_Classes.pdf",
+          size: "797 Ko",
+          date: "2026-12-25"
         }
       ]
     },
@@ -300,6 +316,22 @@ const defaultMasterData = {
           url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Programme_Officiel_Exposes_Sciences1_2026_2027.xlsx",
           size: "54 Ko",
           date: "2026-11-22"
+        },
+        {
+          id: "res-2-11",
+          title: "TD 1 : Travaux Dirigés Sciences 1 — Lexique & Exercices (Pr. L. El Alaoui)",
+          type: "pdf",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/TD1_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI.pdf",
+          size: "250 Ko",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-2-12",
+          title: "Liste des Sujets d'Exposés Sciences 1 — Binômes & Modes de présentation",
+          type: "assignment",
+          url: "cours/02_Sciences1_Eveil_Scientifique_Pr_EL_ALAOUI/Liste_Sujets_Exposes_Sciences1_Master_SVT.docx",
+          size: "23 Ko (DOCX)",
+          date: "2026-12-25"
         }
       ]
     },
@@ -381,6 +413,38 @@ const defaultMasterData = {
           url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Resume_Morphologie_du_Conte_Vladimir_Propp.pdf",
           size: "2.2 Mo",
           date: "2026-12-09"
+        },
+        {
+          id: "res-3-9",
+          title: "المحاضرة 1 : مرحلة الطفولة وخصائصها (النمو الإدراكي واللغوي عند الطفل)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Cours_Seance1_Phase_Enfance_Caracteristiques_Pr_BOUAZZA.pdf",
+          size: "468 Ko",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-3-10",
+          title: "المحاضرة 3 : وظائف أدب الطفل وخصائصه (التربية الجمالية والخلقية واللغوية)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Cours_Seance3_Fonctions_Caracteristiques_Litterature_Enfant_Pr_BOUAZZA.pdf",
+          size: "625 Ko",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-3-11",
+          title: "المحاضرة 4 : نشأة أدب الطفل وتطوره (في العالم وفي العالم العربي)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Cours_Seance4_Genese_Evolution_Litterature_Enfant_Pr_BOUAZZA.pdf",
+          size: "551 Ko",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-3-12",
+          title: "مجموعة قصصية للأطفال : نصائح مهملة — زكريا تامر (رسوم رؤوف الكراي، 46 صفحة)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Recueil_Nassaih_Muhmala_Zakaria_Tamer_Adab_Al_Tifl.pdf",
+          size: "5.6 Mo",
+          date: "2026-12-25"
         }
       ]
     },
@@ -438,6 +502,38 @@ const defaultMasterData = {
           url: "cours/04_Python_Algorithmique_Pr_CHADLI/Cours_Ch1_Introduction_Python_Gaddis.ppt",
           size: "885 Ko (PPT)",
           date: "2026-12-09"
+        },
+        {
+          id: "res-4-6",
+          title: "Notebook Jupyter : Cours Programmation en Python Complet (65 cellules)",
+          type: "code",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Notebook_Cours_Python_Complet.ipynb",
+          size: "228 Ko (IPYNB)",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-4-7",
+          title: "Notebook Jupyter : Support de Cours & TP Pandas pour Études Littéraires",
+          type: "code",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Notebook_Support_Pandas_Etudes_Litteraires.ipynb",
+          size: "473 Ko (IPYNB)",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-4-8",
+          title: "Exemples Matplotlib : Graphiques Python (plot, bar, scatter, sin/cos NumPy)",
+          type: "pdf",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Exemples_Matplotlib_Graphiques_Python_Pr_CHADLI.pdf",
+          size: "183 Ko",
+          date: "2026-12-25"
+        },
+        {
+          id: "res-4-9",
+          title: "Épreuve Examen 2024-2025 : Python, Module NumPy & SciPy odeint (Pr. Chadli)",
+          type: "pdf",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Examen_2024_2025_Python_NumPy_SciPy_Pr_CHADLI.pdf",
+          size: "358 Ko",
+          date: "2026-12-25"
         }
       ]
     },
