@@ -219,6 +219,14 @@ const defaultMasterData = {
           url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Cours_TD_Anglais_Classroom_Management_Primary_French_Classes.pdf",
           size: "797 Ko",
           date: "2026-12-25"
+        },
+        {
+          id: "res-1-8",
+          title: "Guide de Révision Anglais (Typst N&B) : Règles, Mémos & Exercices Progressifs Corrigés",
+          type: "pdf",
+          url: "cours/01_Langues_Etrangeres_Pr_LAABIDI/Guide_Revision_Anglais_Master_PINEP.pdf",
+          size: "PDF Pro (8p)",
+          date: "2026-12-25"
         }
       ]
     },
