@@ -2,7 +2,7 @@
 // Master PINEP (ENS Meknès) — Semestre 1 — Édition Impression Noir & Blanc
 
 #set document(
-  title: "Banque QCM Examen : Informatique & Python (Cours 100 pages)",
+  title: "Banque QCM Examen : Informatique & Python (50 Questions)",
   author: "Master PINEP - ENS Meknès",
 )
 
@@ -26,7 +26,7 @@
     v(3pt)
     grid(
       columns: (1fr, 1fr),
-      align(left)[Module M104 — Préparation QCM (45 Questions + Corrigés)],
+      align(left)[Module M104 — Préparation QCM (50 Questions + Corrigés)],
       align(right)[Page #counter(page).display("1 / 1", both: true)],
     )
   },
@@ -34,12 +34,12 @@
 
 #set text(
   font: ("Segoe UI", "Calibri", "Arial"),
-  size: 9pt,
+  size: 9.2pt,
   fill: rgb("#0f172a"),
   lang: "fr",
 )
 
-#set par(justify: true, leading: 0.56em)
+#set par(justify: true, leading: 0.6em)
 
 // Palette haute lisibilité Noir & Blanc
 #let primary = rgb("#0f172a")
@@ -131,11 +131,11 @@
   [
     #text(fill: accent, size: 8.2pt, weight: "bold")[UNIVERSITÉ MOULAY ISMAÏL — ÉCOLE NORMALE SUPÉRIEURE DE MEKNÈS]
     #v(2pt)
-    #text(fill: primary, size: 15.5pt, weight: "bold")[Banque QCM Examen : Informatique & Python (45 Questions)]
+    #text(fill: primary, size: 15.5pt, weight: "bold")[Banque QCM Examen : Informatique & Python (50 Questions)]
     #v(3pt)
     #text(fill: accent, size: 9.3pt)[
       Master PINEP (S1) — 100% aligné sur les 9 chapitres du cours du Pr. A. CHADLI (100 slides) & la compréhension \
-      Édition Noir & Blanc imprimable • Questions par chapitre • Corrigés détaillés avec justification
+      Édition Noir & Blanc imprimable (6 pages) • Questions par chapitre • Corrigés détaillés avec justification
     ]
   ],
 )
@@ -143,7 +143,7 @@
 #v(5pt)
 #fiche("Comment s'entraîner efficacement pour un examen QCM ?", [
   - *Règle 1 :* Ne cochez pas au hasard — dans un QCM de compréhension, *deux réponses se ressemblent souvent* (ex. `int(3.9)` = `3` par *troncature*, pas `4` par arrondi ; `range(5)` s'arrête à `4`, pas `5`).
-  - *Règle 2 :* Faites d'abord les *45 QCM* sur feuille (Pages 1 à 6), puis vérifiez chaque réponse avec son explication (Pages 7 à 8).
+  - *Règle 2 :* Faites d'abord les *50 QCM* sur feuille (Pages 1 à 5), puis vérifiez chaque réponse avec son explication (Page 6).
 ])
 
 // ==================== CHAPITRE 1 & 2 ====================
@@ -391,14 +391,33 @@
   ```,
   [`2`], [`3`], [`5`], [`1`])
 
+#qcm(46, [Que renvoie l'expression `type(True)` en Python ?],
+  [`<class 'int'>`], [`<class 'str'>`], [`<class 'bool'>`], [`<class 'float'>`])
+
+#qcm(47, [Quelle méthode supprime et renvoie le *dernier* élément d'une liste `L` (slide 40) ?],
+  [`L.remove()`], [`L.pop()`], [`L.clear()`], [`L.delete()`])
+
+#qcm_code(48, [Que va afficher ce calcul sur les opérateurs `//` et `%` ?],
+  ```python
+  a, b = 17, 5
+  print(a // b, a % b)
+  ```,
+  [`3.4 2`], [`3 2`], [`3 3`], [`2 3`])
+
+#qcm(49, [Quelle commande affiche la table de multiplication par 9 avec `range()` (slide 46) ?],
+  [`list(range(9, 90, 9))`], [`list(range(9, 91, 9))`], [`list(range(0, 90, 10))`], [`range(9, 91)`])
+
+#qcm(50, [Dans `plt.plot(x, y, color='green', linestyle='dashed', marker='o')`, que fait `marker='o'` ?],
+  [Supprime la légende], [Affiche un point rond sur chaque coordonnée `(x, y)`], [Change le titre], [Trace des barres])
+
 // ==================== CORRIGÉS DÉTAILLÉS ====================
 #pagebreak()
-= Corrigé Complet & Justifications (Questions 1 à 45)
+= Corrigé Complet & Justifications (Questions 1 à 50)
 
-#set text(size: 8.2pt)
+#set text(size: 7.5pt)
 #table(
   columns: (auto, auto, 1fr),
-  inset: 3.4pt,
+  inset: 2.7pt,
   fill: (_, row) => if row == 0 { rgb("#f1f5f9") } else { white },
   [*Q*], [*Rép.*], [*Explication basée sur le cours (100 slides)*],
   [1], [*b*], [Un algorithme est une suite finie de règles appliquées aux données d'entrée pour obtenir une sortie (slide 3).],
@@ -446,4 +465,9 @@
   [43], [*b*], [Oublier `:` après `if`, `for`, `else` ou `def` est une erreur de syntaxe (`SyntaxError`).],
   [44], [*b*], [`f(3, 4)` renvoie `7`, puis `7 * 2 = 14` → affiche `14`.],
   [45], [*b*], [Les voyelles dans `"ecole"` présentes dans `"aeiou"` sont `'e'`, `'o'`, `'e'` → `3`.],
+  [46], [*c*], [`True` et `False` sont les deux valeurs du type booléen (`bool`, slide 6).],
+  [47], [*b*], [`L.pop()` sans indice retire et renvoie le dernier élément de la liste (slide 40).],
+  [48], [*b*], [`17 // 5 = 3` (quotient entier) et `17 % 5 = 2` (reste de la division).],
+  [49], [*b*], [`range(9, 91, 9)` génère `9, 18, ..., 90` car `91` est exclu (slides 45–46).],
+  [50], [*b*], [`marker='o'` place un marqueur circulaire sur chaque point tracé (slide 84).],
 )
