@@ -92,13 +92,23 @@
   ],
 )
 
+#let choix(l) = box(
+  baseline: 22%,
+  circle(
+    radius: 5.5pt,
+    stroke: 0.75pt + black,
+    inset: 0pt,
+    align(center + horizon, text(size: 7.8pt, weight: "bold", fill: black, l)),
+  ),
+)
+
 #let qcm(num, enonce, a, b, c, d) = block(
   width: 100%,
   inset: (bottom: 4pt),
   breakable: false,
   [
     *Q#num.* #enonce \
-    #h(0.8em) *a)* #a #h(1.2em) *b)* #b #h(1.2em) *c)* #c #h(1.2em) *d)* #d
+    #h(0.6em) #choix("a") #h(0.2em) #a #h(1.1em) #choix("b") #h(0.2em) #b #h(1.1em) #choix("c") #h(0.2em) #c #h(1.1em) #choix("d") #h(0.2em) #d
   ],
 )
 
@@ -113,10 +123,10 @@
       gutter: 8pt,
       code,
       [
-        *a)* #a \
-        *b)* #b \
-        *c)* #c \
-        *d)* #d
+        #choix("a") #h(0.2em) #a \
+        #choix("b") #h(0.2em) #b \
+        #choix("c") #h(0.2em) #c \
+        #choix("d") #h(0.2em) #d
       ],
     )
   ],
