@@ -504,6 +504,14 @@ const defaultMasterData = {
           date: "2026-12-09"
         },
         {
+          id: "res-4-4b",
+          title: "TD 2 + Solutions Détaillées (Version Compacte 2 Pages N&B : Page 1 Sujet / Page 2 Corrigé)",
+          type: "pdf",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/TD2_Python_Sujet_Et_Correction_2pages.pdf",
+          size: "PDF (2p)",
+          date: "2026-12-27"
+        },
+        {
           id: "res-4-5",
           title: "Présentation Ch. 1 : Introduction à Python (Gaddis)",
           type: "pdf",
