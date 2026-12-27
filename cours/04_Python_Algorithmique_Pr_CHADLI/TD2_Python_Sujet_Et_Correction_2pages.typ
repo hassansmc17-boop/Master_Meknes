@@ -24,14 +24,15 @@
 #set text(
   font: ("Segoe UI", "Calibri", "Arial"),
   size: 9.4pt,
-  fill: rgb("#0f172a"),
+  fill: rgb("#000000"),
   lang: "fr",
 )
 
+#set raw(theme: none)
 #set par(justify: true, leading: 0.55em)
 
-#let primary = rgb("#0f172a")
-#let border-col = rgb("#94a3b8")
+#let primary = rgb("#000000")
+#let border-col = rgb("#333333")
 
 #let exo_box(titre, corps) = block(
   width: 100%,

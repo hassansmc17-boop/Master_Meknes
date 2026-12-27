@@ -35,18 +35,19 @@
 #set text(
   font: ("Segoe UI", "Calibri", "Arial"),
   size: 9.3pt,
-  fill: rgb("#0f172a"),
+  fill: rgb("#000000"),
   lang: "fr",
 )
 
+#set raw(theme: none)
 #set par(justify: true, leading: 0.6em)
 #set heading(numbering: "1.1.")
 
 // Palette haute lisibilité pour impression Noir & Blanc
-#let primary = rgb("#0f172a")
-#let indigo = rgb("#1e293b")
-#let accent = rgb("#334155")
-#let border-col = rgb("#94a3b8")
+#let primary = rgb("#000000")
+#let indigo = rgb("#111111")
+#let accent = rgb("#222222")
+#let border-col = rgb("#333333")
 
 #show heading.where(level: 1): it => {
   v(4pt)
