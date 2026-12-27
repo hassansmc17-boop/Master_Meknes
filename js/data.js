@@ -550,6 +550,14 @@ const defaultMasterData = {
           url: "cours/04_Python_Algorithmique_Pr_CHADLI/Guide_Revision_Examen_Python_Master_PINEP.pdf",
           size: "PDF Pro",
           date: "2026-12-25"
+        },
+        {
+          id: "res-4-11",
+          title: "Banque QCM Examen (Typst N&B) : 45 QCM sur le Cours 100p & Compréhension + Corrigés",
+          type: "pdf",
+          url: "cours/04_Python_Algorithmique_Pr_CHADLI/Banque_QCM_Examen_Python_Cours_Complet.pdf",
+          size: "PDF Pro (5p)",
+          date: "2026-12-27"
         }
       ]
     },
