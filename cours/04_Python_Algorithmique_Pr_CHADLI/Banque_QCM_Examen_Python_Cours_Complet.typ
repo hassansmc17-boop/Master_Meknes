@@ -93,22 +93,23 @@
 )
 
 #let choix(l) = box(
-  baseline: 22%,
+  baseline: 1.4pt,
   circle(
-    radius: 5.5pt,
+    radius: 4.8pt,
     stroke: 0.75pt + black,
     inset: 0pt,
-    align(center + horizon, text(size: 7.8pt, weight: "bold", fill: black, l)),
+    align(center + horizon, text(size: 7.4pt, weight: "bold", fill: black, l)),
   ),
 )
 
 #let qcm(num, enonce, a, b, c, d) = block(
   width: 100%,
-  inset: (bottom: 4pt),
+  inset: (bottom: 4.5pt),
   breakable: false,
   [
     *Q#num.* #enonce \
-    #h(0.6em) #choix("a") #h(0.2em) #a #h(1.1em) #choix("b") #h(0.2em) #b #h(1.1em) #choix("c") #h(0.2em) #c #h(1.1em) #choix("d") #h(0.2em) #d
+    #v(1.5pt)
+    #h(0.6em) #choix("a") #h(0.25em) #a #h(1.1em) #choix("b") #h(0.25em) #b #h(1.1em) #choix("c") #h(0.25em) #c #h(1.1em) #choix("d") #h(0.25em) #d
   ],
 )
 
@@ -118,16 +119,18 @@
   breakable: false,
   [
     *Q#num.* #enonce
+    #v(1.5pt)
     #grid(
       columns: (1.25fr, 1fr),
       gutter: 8pt,
       code,
-      [
-        #choix("a") #h(0.2em) #a \
-        #choix("b") #h(0.2em) #b \
-        #choix("c") #h(0.2em) #c \
-        #choix("d") #h(0.2em) #d
-      ],
+      stack(
+        spacing: 4pt,
+        [#choix("a") #h(0.25em) #a],
+        [#choix("b") #h(0.25em) #b],
+        [#choix("c") #h(0.25em) #c],
+        [#choix("d") #h(0.25em) #d],
+      ),
     )
   ],
 )
