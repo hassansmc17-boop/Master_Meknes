@@ -91,20 +91,22 @@
 )
 
 // ==================== PAGE 1 : PAGE DE GARDE & SOMMAIRE ====================
+#align(center, image("/logo-scaled.png", width: 52%))
+#v(4pt)
 #block(
   width: 100%,
   fill: rgb("#f8fafc"),
   stroke: (left: 5pt + primary, rest: 0.9pt + primary),
-  inset: 16pt,
+  inset: 14pt,
   radius: 4pt,
   [
     #text(size: 8.5pt, weight: "bold", fill: accent)[UNIVERSITÉ MOULAY ISMAÏL — ÉCOLE NORMALE SUPÉRIEURE DE MEKNÈS]
     #v(3pt)
     #text(size: 9pt, weight: "bold", fill: accent)[MASTER PÉDAGOGIE INNOVANTE DE L'ENSEIGNEMENT PRIMAIRE (M-PINEP — S1)]
-    #v(6pt)
-    #text(size: 17pt, weight: "bold", fill: primary)[Scénario Pédagogique & Analyse Interprétative autour d'un Extrait Littéraire]
     #v(5pt)
-    #text(size: 10.5pt, fill: accent)[
+    #text(size: 16.5pt, weight: "bold", fill: primary)[Scénario Pédagogique & Analyse Interprétative autour d'un Extrait Littéraire]
+    #v(4pt)
+    #text(size: 10.2pt, fill: accent)[
       Support choisi : _La Boîte à Merveilles_ (Extrait du Chapitre I) d'Ahmed Sefrioui \
       Dispositif : Classe commune multiniveau (3e, 4e et 5e AEP) • Enrichissement PPT & DataShow
     ]
