@@ -118,13 +118,14 @@
     columns: (1fr, 1fr),
     gutter: 8pt,
     [
-      *Membres du groupe (3 à 4 noms) :* \
-      1. `.............................................` \
-      2. `.............................................`
+      *Membres du groupe (3 étudiants) :* \
+      1. *Hassan Mansouri* \
+      2. *Mohamed Orrahou* \
+      3. *Hamid Mandil*
     ],
     [
-      3. `.............................................` \
-      4. `.............................................` \
+      *Niveau ciblé :* Classe commune (3e, 4e et 5e AEP) \
+      *Filière :* Master M-PINEP (Semestre 1) \
       *Année universitaire :* 2026 – 2027
     ],
   )
