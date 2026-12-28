@@ -461,6 +461,14 @@ const defaultMasterData = {
           url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Scenario_Pedagogique_La_Boite_a_Merveilles_3_4_5_AEP.pdf",
           size: "PDF Pro (10p)",
           date: "2026-12-28"
+        },
+        {
+          id: "res-3-14",
+          title: "Diaporama DataShow (PPTX 8 slides) : La Boîte à Merveilles (Avant / Pendant / Après l'écoute)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Presentation_DataShow_La_Boite_a_Merveilles_3_4_5_AEP.pptx",
+          size: "PPTX (8 slides)",
+          date: "2026-12-28"
         }
       ]
     },
