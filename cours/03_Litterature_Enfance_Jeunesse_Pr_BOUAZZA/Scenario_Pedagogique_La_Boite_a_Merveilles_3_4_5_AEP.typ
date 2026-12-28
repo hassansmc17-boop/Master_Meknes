@@ -238,21 +238,21 @@ Comme le souligne le modèle de la séance pratique, l'âge est un repère évol
 #pagebreak()
 = Scénario pédagogique détaillé : Avant, Pendant et Après l'écoute
 
-*Durée totale :* 45 à 50 minutes • *Organisation :* Travail collectif, individuel différencié puis mise en commun.
+*Durée totale :* 90 minutes (*3 phases de 30 min chacune*) • *Organisation :* Travail collectif, individuel différencié puis mise en commun.
 
-== Phase 1 : Avant l'écoute — Mise en projet et horizons d'attente (10 min)
+== Phase 1 : Avant l'écoute — Mise en projet et horizons d'attente (30 min)
 - *Action de l'enseignant :* Pose une véritable boîte fermée sur le bureau et projette la *Slide 1* (couverture de _La Boîte à Merveilles_).
 - *Question d'amorce :* _« Voici une boîte fermée. À votre avis, qu'est-ce qu'un enfant de 6 ans peut cacher de précieux à l'intérieur ? »_
 - *Activation du lexique (Slide 2) :* Projection des images des objets (_bille de verre, anneau, cadenas, bouton, clou doré_). Les 3e AEP les nomment ; les 4e–5e AEP formulent des hypothèses sur pourquoi on garde de tels objets.
 
-== Phase 2 : Pendant l'écoute — Compréhension globale et active (15 min)
+== Phase 2 : Pendant l'écoute — Compréhension globale et active (30 min)
 - *1ère écoute (sans texte affiché) :* L'enseignant lit l'extrait lentement, avec intonation. Consigne globale : _« De qui parle cette histoire ? Que fait l'enfant avec sa boîte ? »_
 - *2ème écoute (Slide 3 projetée avec l'extrait) :* Chaque niveau reçoit une tâche précise :
   - *3e AEP :* Cocher sur sa fiche les objets entendus dans la boîte.
   - *4e AEP :* Souligner les mots qui montrent comment Sidi Mohammed se sent *avant* et *après* avoir ouvert sa boîte.
   - *5e AEP :* Relever les deux expressions qui montrent que les objets deviennent vivants pour lui (_« ils me parlaient »_, _« devenaient mes amis »_).
 
-== Phase 3 : Après l'écoute — Débat interprétatif et réinvestissement (20 min)
+== Phase 3 : Après l'écoute — Débat interprétatif et réinvestissement (30 min)
 - *Débat collectif (Slide 4) :* Confrontation des réponses à partir des indices du texte projeté.
 - *Réception personnelle (sans intrusion) :* _« Avez-vous déjà gardé un petit objet ordinaire qui vous plaît beaucoup ? »_ (accueil bienveillant des réactions).
 - *Production écrite différenciée :*
