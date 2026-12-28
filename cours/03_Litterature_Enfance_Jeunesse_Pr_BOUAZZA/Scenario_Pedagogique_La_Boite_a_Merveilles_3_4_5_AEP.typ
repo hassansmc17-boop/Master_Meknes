@@ -157,24 +157,43 @@
 #v(4pt)
 
 == Texte de l'extrait retenu (Chapitre I — Version claire pour l'écoute)
-#encadre("Extrait didactisé : Les trésors de la Boîte à Merveilles", [
-  #set text(size: 10.2pt)
-  #set par(leading: 0.72em)
-  _« J'avais peut-être six ans. Ma mémoire était une cire fraîche et les moindres événements s'y gravaient en images ineffaçables. Il me reste cet album pour égayer ma solitude. [...]_
+#grid(
+  columns: (2.35fr, auto, 0.95fr),
+  gutter: 6pt,
+  align: horizon,
+  encadre("Extrait didactisé : Les trésors de la Boîte à Merveilles", [
+    #set text(size: 9.4pt)
+    #set par(leading: 0.66em)
+    _« J'avais peut-être six ans. Ma mémoire était une cire fraîche et les moindres événements s'y gravaient en images ineffaçables. Il me reste cet album pour égayer ma solitude. [...]_
 
-  _Ma *Boîte à Merveilles* contenait des *boules de verre*, des *anneaux de cuivre*, un *minuscule cadenas sans clé*, des *clous à tête dorée*, des *encriers vides*, des *boutons décorés* et des *boutons sans décor*._
+    _Ma *Boîte à Merveilles* contenait des *boules de verre*, des *anneaux de cuivre*, un *minuscule cadenas sans clé*, des *clous à tête dorée*, des *encriers vides*, des *boutons décorés* et des *boutons sans décor*._
 
-  _Tous ces objets m'étaient chers : dès que je soulevais le couvercle, *ils me parlaient*, devenaient *mes amis* et me transportaient dans un monde où *je n'étais plus jamais seul*. »_
+    _Tous ces objets m'étaient chers : dès que je soulevais le couvercle, *ils me parlaient*, devenaient *mes amis* et me transportaient dans un monde où *je n'étais plus jamais seul*. »_
 
-  #v(4pt)
-  #line(length: 100%, stroke: 0.4pt + rgb("#cbd5e1"))
-  #set text(size: 8.8pt)
-  *Lexique d'appui (affiché au DataShow) :* \
-  • *Cire fraîche* : mémoire d'enfant qui retient très facilement. \
-  • *Égayer ma solitude* : rendre sa vie plus joyeuse quand on est seul. \
-  • *Boules de verre / cabochons* : billes transparentes ou colorées. \
-  • *Cadenas sans clé* : petite serrure qui ne ferme plus mais qui plaît à l'enfant.
-])
+    #v(3pt)
+    #line(length: 100%, stroke: 0.4pt + rgb("#cbd5e1"))
+    #set text(size: 8.3pt)
+    *Lexique d'appui (affiché au DataShow) :* \
+    • *Cire fraîche* : mémoire d'enfant qui retient très facilement. \
+    • *Égayer ma solitude* : rendre sa vie plus joyeuse quand on est seul. \
+    • *Boules de verre / cabochons* : billes transparentes ou colorées. \
+    • *Cadenas sans clé* : petite serrure qui ne ferme plus mais qui plaît à l'enfant.
+  ]),
+  align(center + horizon, [
+    #text(size: 16pt, weight: "bold", fill: primary)[←] \
+    #text(size: 7.5pt, weight: "bold", fill: accent)[Extrait]
+  ]),
+  align(center + horizon, [
+    #block(
+      stroke: 0.7pt + border-col,
+      radius: 3pt,
+      clip: true,
+      image("/cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/couverture_boite_a_merveilles.jpg", width: 100%),
+    )
+    #v(2pt)
+    #text(size: 7.8pt, weight: "bold", fill: accent)[Roman intégral (1954)]
+  ]),
+)
 
 // ==================== PAGE 3 : DISPOSITIF PPT & DATASHOW ====================
 #pagebreak()
