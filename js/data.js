@@ -456,10 +456,10 @@ const defaultMasterData = {
         },
         {
           id: "res-3-13",
-          title: "Travail de Groupe (PDF 10p) : Scénario Pédagogique — La Boîte à Merveilles (3e, 4e, 5e AEP)",
+          title: "Travail de Groupe (PDF 6p) : Scénario Pédagogique — La Boîte à Merveilles (3e, 4e, 5e AEP)",
           type: "pdf",
           url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Scenario_Pedagogique_La_Boite_a_Merveilles_3_4_5_AEP.pdf",
-          size: "PDF Pro (10p)",
+          size: "PDF Pro (6p)",
           date: "2026-12-28"
         },
         {

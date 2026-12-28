@@ -9,7 +9,7 @@
 
 #set page(
   paper: "a4",
-  margin: (top: 1.75cm, bottom: 1.7cm, left: 1.75cm, right: 1.75cm),
+  margin: (top: 1.45cm, bottom: 1.45cm, left: 1.5cm, right: 1.5cm),
   header: context {
     if counter(page).get().first() > 1 [
       #set text(size: 8.3pt, fill: rgb("#475569"))
@@ -35,12 +35,12 @@
 
 #set text(
   font: ("Segoe UI", "Calibri", "Arial"),
-  size: 9.8pt,
+  size: 9.3pt,
   fill: rgb("#0f172a"),
   lang: "fr",
 )
 
-#set par(justify: true, leading: 0.65em)
+#set par(justify: true, leading: 0.58em)
 #set heading(numbering: "1.")
 
 #let primary = rgb("#1e293b")
@@ -196,8 +196,8 @@
   ]),
 )
 
-// ==================== PAGE 3 : DISPOSITIF PPT & DATASHOW ====================
-#pagebreak()
+// ==================== DISPOSITIF PPT & DATASHOW ====================
+#v(6pt)
 = Enrichissement visuel : PowerPoint (PPT) & DataShow
 
 En classe primaire multiniveau (3e, 4e et 5e AEP), l'extrait seul à l'oral peut présenter des difficultés lexicales. L'enseignant utilise donc un *diaporama PowerPoint projeté au DataShow* en complément d'une véritable boîte posée sur le bureau.
@@ -222,8 +222,8 @@ Cet extrait travaillé avec le DataShow permet de développer cinq compétences 
 4. *Ouverture culturelle* : valoriser la littérature marocaine francophone dès le primaire sans stéréotypes.
 5. *Différenciation pédagogique* : offrir à trois niveaux (3e, 4e, 5e AEP) une porte d'entrée adaptée.
 
-// ==================== PAGE 4 : L'ÂGE & DIFFÉRENCIATION ====================
-#pagebreak()
+// ==================== L'ÂGE & DIFFÉRENCIATION ====================
+#v(6pt)
 = L'âge comme repère de différenciation (3e, 4e et 5e AEP)
 
 == Trois niveaux de lecture pour un même extrait
@@ -254,8 +254,8 @@ Comme le souligne le modèle de la séance pratique, l'âge est un repère évol
 
 #citation("« L'enseignant ne considère jamais la réponse de l'élève A comme fausse ou insuffisante : il la valorise et s'appuie sur elle pour amener progressivement la classe vers l'interprétation symbolique, rendant le texte accessible sans en appauvrir la richesse. »")
 
-// ==================== PAGE 5 : DÉROULEMENT DE LA SÉANCE (AVANT / PENDANT / APRÈS) ====================
-#pagebreak()
+// ==================== DÉROULEMENT DE LA SÉANCE (AVANT / PENDANT / APRÈS) ====================
+#v(6pt)
 = Scénario pédagogique détaillé : Avant, Pendant et Après l'écoute
 
 *Durée totale :* 90 minutes (*3 phases de 30 min chacune*) • *Organisation :* Travail collectif, individuel différencié puis mise en commun.
@@ -280,8 +280,8 @@ Comme le souligne le modèle de la séance pratique, l'âge est un repère évol
   - *4e AEP :* Compléter un court texte à trous résumant l'extrait.
   - *5e AEP :* Rédiger 3 à 4 phrases : _« Si un objet de ta boîte pouvait parler, que te dirait-il ? »_
 
-// ==================== PAGE 6 : FICHES ÉLÈVES DIFFÉRENCIÉES ====================
-#pagebreak()
+// ==================== FICHES ÉLÈVES DIFFÉRENCIÉES ====================
+#v(6pt)
 = Fiches d'activités élèves (Prêtes pour la séance)
 
 #encadre("Fiche Niveau 1 — 3e AEP (Repérage concret après écoute)", [
@@ -318,8 +318,8 @@ Comme le souligne le modèle de la séance pratique, l'âge est un repère évol
   `................................................................................................`
 ])
 
-// ==================== PAGE 7 : EXPLICITE, IMPLICITE & INFÉRENCE ====================
-#pagebreak()
+// ==================== EXPLICITE, IMPLICITE & INFÉRENCE ====================
+#v(6pt)
 = Comprendre : explicite, implicite et inférence
 
 == L'explicite et l'implicite dans l'extrait
@@ -344,8 +344,8 @@ Comme le souligne le modèle de la séance pratique, l'âge est un repère évol
 
 #citation("« Comprendre un texte, ce n'est pas seulement retrouver ce que l'auteur a écrit ; c'est aussi découvrir ce qu'il n'a pas dit explicitement, mais qu'il nous a donné les moyens de déduire. »")
 
-// ==================== PAGE 8 : ÉMOTIONS, POSTURES DE RÉCEPTION & SUJET SENSIBLE ====================
-#pagebreak()
+// ==================== ÉMOTIONS, POSTURES DE RÉCEPTION & SUJET SENSIBLE ====================
+#v(6pt)
 = Émotions, postures de réception et sujets sensibles
 
 == Identification, empathie et distanciation
@@ -367,8 +367,8 @@ L'enseignant veille à respecter la liberté de réception de chaque élève. To
 
 #citation("« La littérature permet à l'enfant de rencontrer des émotions, de les observer et de les comprendre, sans qu'il soit nécessaire de les exposer. L'enseignant accueille les réactions ; il ne prescrit pas les sentiments. »")
 
-// ==================== PAGE 9 : SYNTHÈSE INTERPRÉTATIVE & ÉVALUATION ====================
-#pagebreak()
+// ==================== SYNTHÈSE INTERPRÉTATIVE & ÉVALUATION ====================
+#v(6pt)
 = Synthèse des interprétations et évaluation formative
 
 == Synthèse interprétative construite avec la classe
@@ -388,8 +388,8 @@ Au terme des phases *Avant / Pendant / Après l'écoute*, la classe commune abou
   [*5e AEP*], [Inférence & interprétation], [Justifie par un indice du texte le rôle symbolique des objets (« mes amis »).], [Acquis / En cours],
 )
 
-// ==================== PAGE 10 : CONCLUSION & PROLONGEMENTS ====================
-#pagebreak()
+// ==================== CONCLUSION & PROLONGEMENTS ====================
+#v(6pt)
 = Conclusion générale et prolongements pédagogiques
 
 == Bilan de la démarche
