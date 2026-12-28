@@ -135,11 +135,24 @@
 
 *Justification du choix (extrait adapté au primaire) :* Bien que l'œuvre intégrale soit étudiée au secondaire, le choix d'un *extrait court et ciblé du Chapitre I* (le moment où le jeune Sidi Mohammed, âgé de 6 ans, ouvre sa boîte secrète contenant ses trésors modestes) répond pleinement aux besoins d'une classe primaire commune (3e, 4e et 5e AEP). Le narrateur-enfant partage l'univers affectif des élèves : le besoin d'avoir un espace à soi, la valeur affective des petits objets ordinaires et le pouvoir de l'imaginaire pour surmonter la solitude.
 
-#encadre("Extrait retenu pour l'écoute en classe (Chapitre I — Version didactisée pour le primaire)", [
-  _« J'avais peut-être six ans. Ma mémoire était une cire fraîche et les moindres événements s'y gravaient en images ineffaçables. Il me reste cet album pour égayer ma solitude [...]. Ma boîte à merveilles contenait des boules de verre, des anneaux de cuivre, un minuscule cadenas sans clé, des clous à tête dorée, des encriers vides, des boutons décorés et des boutons sans décor. Tous ces objets m'étaient chers : dès que je soulevais le couvercle, ils me parlaient, devenaient mes amis et me transportaient dans un monde où je n'étais plus jamais seul. »_
+#encadre("Extrait retenu (Chapitre I — Version claire et adaptée pour l'écoute en 3e, 4e et 5e AEP)", [
+  #set text(size: 9.8pt)
+  #set par(leading: 0.68em)
+  _« J'avais peut-être six ans. Ma mémoire était une cire fraîche et les moindres événements s'y gravaient en images ineffaçables. Il me reste cet album pour égayer ma solitude. [...]_ \
+  _Ma *Boîte à Merveilles* contenait des *boules de verre*, des *anneaux de cuivre*, un *minuscule cadenas sans clé*, des *clous à tête dorée*, des *encriers vides*, des *boutons décorés* et des *boutons sans décor*._ \
+  _Tous ces objets m'étaient chers : dès que je soulevais le couvercle, *ils me parlaient*, devenaient *mes amis* et me transportaient dans un monde où *je n'étais plus jamais seul*. »_
+  #v(3pt)
+  #line(length: 100%, stroke: 0.4pt + rgb("#cbd5e1"))
+  #set text(size: 8.4pt)
+  *Lexique d'appui (à projeter au DataShow) :* *Cire fraîche* (mémoire qui retient tout) • *Égayer ma solitude* (rendre plus joyeux quand on est seul) • *Cabochon / boule de verre* (bille brillante) • *Cadenas* (petite serrure).
 ])
 
-*Situation de classe :* Vous enseignez dans une *classe commune regroupant des élèves de 3e, 4e et 5e AEP* (âgés de 8 à 11 ans). L'extrait est présenté à l'oral (lecture expressive avec support visuel d'une boîte réelle contenant des objets simples). L'objectif n'est pas de contrôler mécaniquement la mémoire, mais de conduire chaque élève, selon son niveau, à *construire du sens, interpréter le comportement du personnage et exprimer sa réception*.
+#encadre("Enrichissement visuel : Présentation PowerPoint (PPT) & DataShow", [
+  Oui, l'insertion d'images dans un *diaporama PowerPoint projeté au DataShow* enrichit fortement la séance en classe commune (3e–4e–5e AEP) :
+  - *Slide 1 (Couverture du roman) :* Montrer la couverture de _La Boîte à Merveilles_ et situer le jeune Sidi Mohammed (6 ans, Fès).
+  - *Slide 2 (Images des objets) :* Afficher des photos réelles (billes de verre, anneaux de cuivre, vieux cadenas, boutons, clous dorés) pour lever les obstacles lexicaux sans traduire mot à mot.
+  - *Slide 3 (Texte projeté) :* Afficher l'extrait en gros caractères lors de la *2ème écoute* et du débat (*Après l'écoute*) pour aider les élèves à justifier leurs réponses par des indices du texte.
+])
 
 // ==================== PAGE 2 : INTÉRÊT DIDACTIQUE & ÂGE / DIFFÉRENCIATION ====================
 #pagebreak()
@@ -190,19 +203,19 @@ Un même extrait entendu en classe commune donne lieu à des niveaux de lecture 
   fill: (_, row) => if row == 0 { rgb("#f1f5f9") } else { white },
   [*Phase*], [*Durée*], [*Déroulement, consignes et différenciation (3e / 4e / 5e AEP)*],
   [*1. Avant l'écoute* \ _Mise en projet & horizons d'attente_], [10 min], [
-    • *Objet déclencheur :* L'enseignant pose une boîte fermée sur le bureau et demande : _« À votre avis, que peut-on cacher de précieux dans cette boîte ? »_ \
-    • *Vocabulaire d'appui (au tableau) :* _solitude, couvercle, bouton, cadenas, trésor, ami_. \
+    • *Support PPT / DataShow + Objet réel :* L'enseignant projette la couverture du roman sur PowerPoint (DataShow) et pose une boîte fermée sur le bureau : _« À votre avis, que peut-on cacher de précieux dans cette boîte ? »_ \
+    • *Vocabulaire illustré (Slide 2 du PPT) :* Projection des images des objets (_boule de verre, bouton, cadenas, anneau de cuivre, clou doré_) pour faciliter la compréhension en 3e–4e–5e AEP. \
     • *Différenciation :* Les 3e AEP nomment des objets concrets ; les 4e–5e AEP formulent des hypothèses sur le lien affectif (« un souvenir », « un secret »).
   ],
   [*2. Pendant l'écoute* \ _Compréhension globale & guidée_], [15 min], [
-    • *1ère écoute (sans texte, livre fermé) :* Lecture lente et expressive par l'enseignant. Consigne globale : _« De qui parle-t-on ? Que fait l'enfant ? »_ \
-    • *2ème écoute (active et différenciée) :* \
+    • *1ère écoute (sans texte projeté) :* Lecture lente et expressive par l'enseignant. Consigne globale : _« De qui parle-t-on ? Que fait l'enfant ? »_ \
+    • *2ème écoute (active, avec texte et images projetés au DataShow) :* \
       – *3e AEP :* Cocher sur une fiche illustrée les objets cités dans la boîte (bouton, cadenas, clou, boule de verre). \
       – *4e AEP :* Repérer comment l'enfant se sent avant et après l'ouverture de la boîte. \
-      – *5e AEP :* Relever l'expression qui montre que les objets ont un rôle spécial (_« ils me parlaient, devenaient mes amis »_).
+      – *5e AEP :* Relever au tableau/DataShow l'expression qui montre que les objets ont un rôle spécial (_« ils me parlaient, devenaient mes amis »_).
   ],
   [*3. Après l'écoute* \ _Interprétation & réinvestissement_], [20 min], [
-    • *Mise en commun et débat interprétatif :* Confrontation des réponses de la question centrale (explicite → implicite → inférence). \
+    • *Mise en commun et débat interprétatif (extrait projeté au DataShow) :* Confrontation des réponses de la question centrale (explicite → implicite → inférence) en pointant les indices sur la diapositive. \
     • *Réception personnelle (sans obligation d'identification) :* _« Avez-vous déjà gardé un petit objet sans valeur ? Pourquoi plaît-il ? »_ (en restant sur le plaisir de l'objet, sans forcer les confidences intimes). \
     • *Trace écrite / Production différenciée :* \
       – *3e AEP :* Dessiner sa propre « boîte à merveilles » et légender 3 objets. \
