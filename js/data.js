@@ -453,6 +453,14 @@ const defaultMasterData = {
           url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Recueil_Nassaih_Muhmala_Zakaria_Tamer_Adab_Al_Tifl.pdf",
           size: "5.6 Mo",
           date: "2026-12-25"
+        },
+        {
+          id: "res-3-13",
+          title: "Travail de Groupe (PDF 6p) : Scénario Pédagogique — La Boîte à Merveilles (3e, 4e, 5e AEP)",
+          type: "pdf",
+          url: "cours/03_Litterature_Enfance_Jeunesse_Pr_BOUAZZA/Scenario_Pedagogique_La_Boite_a_Merveilles_3_4_5_AEP.pdf",
+          size: "PDF Pro (6p)",
+          date: "2026-12-28"
         }
       ]
     },
