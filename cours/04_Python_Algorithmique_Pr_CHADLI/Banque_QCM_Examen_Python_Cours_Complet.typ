@@ -119,6 +119,24 @@
   ],
 )
 
+// Grille 2x2 (2 colonnes x 2 lignes) pour les choix longs
+#let qcm2(num, enonce, a, b, c, d) = block(
+  width: 100%,
+  inset: (bottom: 4pt),
+  breakable: false,
+  [
+    *Q#num.* #enonce
+    #v(2pt)
+    #pad(left: 0.6em, grid(
+      columns: (1fr, 1fr),
+      column-gutter: 10pt,
+      row-gutter: 3.5pt,
+      [#choix("a") #h(0.25em) #a], [#choix("b") #h(0.25em) #b],
+      [#choix("c") #h(0.25em) #c], [#choix("d") #h(0.25em) #d],
+    ))
+  ],
+)
+
 #let qcm_code(num, enonce, code, a, b, c, d) = block(
   width: 100%,
   inset: (bottom: 4pt),
@@ -168,13 +186,13 @@
 // ==================== CHAPITRE 1 & 2 ====================
 = 1. Introduction, Algorithmes & Variables (Slides 1–13)
 
-#qcm(1, [Un *algorithme* informatique est défini dans le cours comme :],
+#qcm2(1, [Un *algorithme* informatique est défini dans le cours comme :],
   [Un logiciel payant], [Une suite finie de règles sur des données], [Uniquement du code Python], [Une mémoire RAM])
 
 #qcm(2, [Python est un langage :],
   [Compilé uniquement], [De bas niveau (binaire)], [De haut niveau et interprété], [Créé en 2010])
 
-#qcm(3, [En Python, toute variable stockée en mémoire possède exactement trois caractéristiques :],
+#qcm2(3, [En Python, toute variable stockée en mémoire possède exactement trois caractéristiques :],
   [Un nom, une valeur et un type], [Un nom, une couleur et une taille], [Un fichier, un dossier et un type], [Une boucle, un test et un nom])
 
 #qcm(4, [Que renvoie `int(3.9)` en Python (voir slide 12 : conversion float → int) ?],
@@ -194,7 +212,7 @@
 #qcm(6, [Quel outil en ligne (sans installation) est présenté dans le cours pour exécuter Python ?],
   [Photoshop], [Google Colab / Jupyter], [Microsoft Word], [PowerPoint])
 
-#qcm(7, [Que renvoie toujours la fonction `input("Entrer B : ")` si l'utilisateur tape `20` ?],
+#qcm2(7, [Que renvoie toujours la fonction `input("Entrer B : ")` si l'utilisateur tape `20` ?],
   [L'entier `20` (`int`)], [Le décimal `20.0` (`float`)], [La chaîne `"20"` (`str`)], [Le booléen `True`])
 
 #qcm_code(8, [Que va afficher l'instruction `print()` avec `sep` et `end` (slide 15) ?],
@@ -222,7 +240,7 @@
 // ==================== CHAPITRE 5 ====================
 = 3. Tests (`if / elif / else`) & Boucles (`while`, `for`, `break`, `continue`) (Slides 16–34)
 
-#qcm(11, [En Python, qu'est-ce qui délimite les instructions appartenant à un bloc `if` ou `for` ?],
+#qcm2(11, [En Python, qu'est-ce qui délimite les instructions appartenant à un bloc `if` ou `for` ?],
   [Les accolades `{ }`], [Les mots `Début` et `Fin`], [L'indentation (décalage à droite)], [Les points-virgules `;`])
 
 #qcm_code(12, [Que va afficher ce bloc conditionnel (slide 19) ?],
@@ -269,7 +287,7 @@
 // ==================== CHAPITRE 6 ====================
 = 4. Listes, Tuples & Dictionnaires (Slides 35–54)
 
-#qcm(17, [Quelle est la différence fondamentale entre une *liste* `[...]` et un *tuple* `(...)` (slide 48) ?],
+#qcm2(17, [Quelle est la différence fondamentale entre une *liste* `[...]` et un *tuple* `(...)` (slide 48) ?],
   [Un tuple ne peut contenir que des nombres], [Un tuple ne peut plus être modifié (immuable)], [Un tuple n'a pas d'indices], [Aucune différence])
 
 #qcm_code(18, [Que va afficher ce découpage (slicing) et indiçage négatif (slides 39–42) ?],
@@ -290,7 +308,7 @@
 #qcm(20, [Quelle méthode ajoute un élément `x` à la *fin* d'une liste `L` (slide 40) ?],
   [`L.add(x)`], [`L.push(x)`], [`L.append(x)`], [`L.insert(x)`])
 
-#qcm(21, [Dans un dictionnaire `d = {"nom": "Aymane", "age": 22}`, que renvoie `d.get("ville", "Meknès")` (slide 50) ?],
+#qcm2(21, [Dans un dictionnaire `d = {"nom": "Aymane", "age": 22}`, que renvoie `d.get("ville", "Meknès")` (slide 50) ?],
   [`KeyError`], [`None`], [`"Meknès"` (valeur par défaut)], [`"nom"`])
 
 #qcm_code(22, [Que va afficher ce code avec `.copy()` sur un dictionnaire (slide 53) ?],
@@ -305,7 +323,7 @@
 // ==================== CHAPITRE 7 ====================
 = 5. Fonctions, Modules & Packages (Slides 55–74)
 
-#qcm(23, [Quelle est la différence entre `return x` et `print(x)` dans une fonction ?],
+#qcm2(23, [Quelle est la différence entre `return x` et `print(x)` dans une fonction ?],
   [Aucune différence], [`return` renvoie une valeur réutilisable, `print` affiche seulement], [`print` arrête la fonction], [`return` affiche à l'écran])
 
 #qcm_code(24, [Que va afficher cette fonction avec argument par défaut (slide 63) ?],
@@ -316,22 +334,22 @@
   ```,
   [`Erreur (argument manquant)`], [`Ahmed None`], [`Ahmed 50`], [`nom 50`])
 
-#qcm(25, [Que fait la fonction intégrée `dir(math)` vue à la slide 71 ?],
+#qcm2(25, [Que fait la fonction intégrée `dir(math)` vue à la slide 71 ?],
   [Supprime le module `math`], [Liste tous les noms de fonctions/variables dans `math`], [Crée un dossier `math`], [Calcule la racine carrée])
 
 #qcm(26, [Comment appelle-t-on la fonction `sqrt` si on a écrit `from math import sqrt` (slide 68) ?],
   [`math.sqrt(9)`], [`sqrt(9)`], [`import.sqrt(9)`], [`from.sqrt(9)`])
 
-#qcm(27, [Que génère `random.randint(1, 6)` (slide 72) ?],
+#qcm2(27, [Que génère `random.randint(1, 6)` (slide 72) ?],
   [Un entier aléatoire entre `1` et `5`], [Un entier aléatoire entre `1` et `6` inclus], [Un décimal entre `1` et `6`], [La liste `[1, 2, 3, 4, 5, 6]`])
 
-#qcm(28, [Dans le cours (slide 74), qu'est-ce qu'un *Package* Python ?],
+#qcm2(28, [Dans le cours (slide 74), qu'est-ce qu'un *Package* Python ?],
   [Une seule variable], [Une collection de modules Python], [Un éditeur de texte], [Une boucle `for`])
 
 // ==================== CHAPITRE 8 ====================
 = 6. Graphiques avec Matplotlib (Slides 75–93)
 
-#qcm(29, [Si on donne *une seule liste* à `plt.plot([2, 4, 1])` (slide 79), comment Matplotlib l'interprète-t-il ?],
+#qcm2(29, [Si on donne *une seule liste* à `plt.plot([2, 4, 1])` (slide 79), comment Matplotlib l'interprète-t-il ?],
   [Comme les valeurs de `x`], [Comme les valeurs de `y`, avec `x = [0, 1, 2]` automatique], [Il affiche une erreur], [Il trace un diagramme en barres])
 
 #qcm(30, [Quelle fonction permet de tracer un diagramme à barres *horizontal* (slide 86) ?],
@@ -340,7 +358,7 @@
 #qcm(31, [Quelle fonction trace un *nuage de points* (ex. notes de maths vs physique, slides 88–92) ?],
   [`plt.plot()`], [`plt.bar()`], [`plt.scatter()`], [`plt.pie()`])
 
-#qcm(32, [À quoi sert `plt.legend()` dans un graphique contenant plusieurs courbes (slide 83) ?],
+#qcm2(32, [À quoi sert `plt.legend()` dans un graphique contenant plusieurs courbes (slide 83) ?],
   [À sauvegarder l'image], [À afficher les étiquettes (`label=...`) des courbes], [À effacer le graphique], [À changer la couleur])
 
 // ==================== CHAPITRE 9 ====================
@@ -376,7 +394,7 @@
 #qcm(39, [Dans `def deriv(x, t):` utilisé par `odeint(deriv, x0, t)`, quel paramètre est *en premier* ?],
   [Le temps `t`], [La variable d'état `x`], [La condition initiale `x0`], [Le nombre de points])
 
-#qcm(40, [Que génère `np.linspace(0, 10, 5)` ?],
+#qcm2(40, [Que génère `np.linspace(0, 10, 5)` ?],
   [5 valeurs régulièrement espacées de `0` à `10` inclus], [Des entiers de `0` à `5`], [10 valeurs de `0` à `5`], [Une matrice $5 times 10$])
 
 // ==================== SYNTHÈSE PIÈGES & ERREURS ====================
@@ -385,7 +403,7 @@
 #qcm(41, [Quelle erreur provoque l'accès à `L[5]` sur une liste `L = [10, 20, 30]` ?],
   [`ValueError`], [`IndexError`], [`KeyError`], [`TypeError`])
 
-#qcm(42, [Quelle erreur provoque `np.arange(6).reshape(2, 4)` ?],
+#qcm2(42, [Quelle erreur provoque `np.arange(6).reshape(2, 4)` ?],
   [`IndexError`], [`SyntaxError`], [`ValueError` (6 éléments ne tiennent pas dans $2 times 4 = 8$)], [`ZeroDivisionError`])
 
 #qcm(43, [Quelle erreur provoque l'oubli de `:` à la fin de `if x > 0` ?],
@@ -426,7 +444,7 @@
 #qcm(49, [Quelle commande affiche la table de multiplication par 9 avec `range()` (slide 46) ?],
   [`list(range(9, 90, 9))`], [`list(range(9, 91, 9))`], [`list(range(0, 90, 10))`], [`range(9, 91)`])
 
-#qcm(50, [Dans `plt.plot(x, y, color='green', linestyle='dashed', marker='o')`, que fait `marker='o'` ?],
+#qcm2(50, [Dans `plt.plot(x, y, color='green', linestyle='dashed', marker='o')`, que fait `marker='o'` ?],
   [Supprime la légende], [Affiche un point rond sur chaque coordonnée `(x, y)`], [Change le titre], [Trace des barres])
 
 // ==================== CORRIGÉS DÉTAILLÉS ====================
