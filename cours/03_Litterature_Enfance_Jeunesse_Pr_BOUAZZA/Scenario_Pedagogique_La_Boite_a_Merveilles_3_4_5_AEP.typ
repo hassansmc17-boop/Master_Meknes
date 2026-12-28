@@ -100,8 +100,6 @@
   inset: 14pt,
   radius: 4pt,
   [
-    #text(size: 8.5pt, weight: "bold", fill: accent)[UNIVERSITÉ MOULAY ISMAÏL — ÉCOLE NORMALE SUPÉRIEURE DE MEKNÈS]
-    #v(3pt)
     #text(size: 9pt, weight: "bold", fill: accent)[MASTER PÉDAGOGIE INNOVANTE DE L'ENSEIGNEMENT PRIMAIRE (M-PINEP — S1)]
     #v(5pt)
     #text(size: 16.5pt, weight: "bold", fill: primary)[Scénario Pédagogique & Analyse Interprétative autour d'un Extrait Littéraire]
