@@ -602,11 +602,11 @@ const defaultMasterData = {
       resources: [
         {
           id: "res-5-1",
-          title: "Cours Pr. Hamza Salah (ENS S1) : مقدمة في علم النفس النمو وعلم النفس التربوي (8 pages)",
+          title: "Cours Pr. Hamza Salah (ENS S1) : مقدمة في علم النفس النمو وعلم النفس التربوي (4 pages compactées)",
           type: "pdf",
           url: "cours/05_Psychologie_Enfant_Pr_SALAH/Cours_Intro_Psychologie_Enfant_Developpement_Education_Pr_Salah.pdf",
-          size: "156 Ko",
-          date: "2026-12-09"
+          size: "1.5 Mo (4p)",
+          date: "2026-12-28"
         },
         {
           id: "res-5-2",
